@@ -516,6 +516,10 @@ export async function obtenerMeticasDashboard() {
         `)
         .eq('comercial_id', user.id)
         .eq('estado', 'abierta')
+        // Si por datos antiguos hubiera más de una abierta, mostrar la más reciente
+        // (maybeSingle con varias filas da error y la visita activa desaparecía)
+        .order('hora_checkin', { ascending: false })
+        .limit(1)
         .maybeSingle()
 
       // Obtener visitas completadas hoy
