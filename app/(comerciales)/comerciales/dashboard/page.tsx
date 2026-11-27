@@ -2,6 +2,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { MetaBar } from "@/components/comerciales/MetaBar"
 import { VisitaCard } from "@/components/comerciales/VisitaCard"
+import { Itinerario, ItinerarioHueco, formatearDuracion } from "@/components/comerciales/Itinerario"
 import { ActiveVisitBlock } from "@/components/comerciales/ActiveVisitBlock"
 import { Plus, Clock, Briefcase, ShieldAlert } from "lucide-react"
 import { obtenerMeticasDashboard } from "@/app/(comerciales)/actions"
@@ -58,10 +59,12 @@ export default async function DashboardPage() {
     month: '2-digit', 
     day: '2-digit' 
   })
-  const ecDateStr = formatterEC.format(ecDate) // YYYY-MM-DD
+  const ecDateStr = formatterEC.format(new Date()) // YYYY-MM-DD en Ecuador
   const inicioJornada = new Date(`${ecDateStr}T09:00:00-05:00`)
   const finJornada = new Date(`${ecDateStr}T18:00:00-05:00`)
-  const esHoraLaboral = ecDate.getTime() >= inicioJornada.getTime() && ecDate.getTime() <= finJornada.getTime()
+  // Date.now() es el instante real; ecDate (hora de pared de Ecuador) queda 5 h atrás en un servidor UTC
+  const ahoraMs = Date.now()
+  const esHoraLaboral = ahoraMs >= inicioJornada.getTime() && ahoraMs <= finJornada.getTime()
 
   const itemsCronologicos = [...itemsCompletados].sort(
     (a, b) => new Date(a.hora_checkin).getTime() - new Date(b.hora_checkin).getTime()
@@ -112,13 +115,13 @@ export default async function DashboardPage() {
   // 3. Verificar gap de inactividad actual (si estamos en jornada laboral)
   let inactividadActualMin = 0
   if (esDiaLaboral && esHoraLaboral && !justificado && !visitaActiva) {
-    const diffActualMin = (ecDate.getTime() - ultimoCheckoutTime) / 60000
+    const diffActualMin = (ahoraMs - ultimoCheckoutTime) / 60000
     if (diffActualMin >= 30) {
       inactividadActualMin = Math.floor(diffActualMin)
       timelineItems.push({
         type: 'gap',
         start: new Date(ultimoCheckoutTime).toISOString(),
-        end: ecDate.toISOString(),
+        end: new Date(ahoraMs).toISOString(),
         durationMin: inactividadActualMin
       })
     }
@@ -148,50 +151,50 @@ export default async function DashboardPage() {
 
   const timelineOrdenado = [...timelineItems].reverse()
 
+  const fmtHora = (isoStr: string) => new Date(isoStr).toLocaleTimeString('es-EC', {
+    timeZone: 'America/Guayaquil', hour: '2-digit', minute: '2-digit', hour12: false
+  })
+  const fmtDuracion = formatearDuracion
+
   return (
-    <div className="p-4 bg-muted/20 min-h-screen">
+    <div className="min-h-screen -mx-4 -mt-4 md:mx-0 md:mt-0 px-4 pt-5 md:pt-0">
       <CumpleanosPopup notificacionesHoy={notifs.filter(n => n.es_hoy)} />
-      <div className="max-w-lg mx-auto space-y-6">
+      <div className="max-w-lg mx-auto space-y-5">
 
         <LiveLocationHeader perfil={perfil} notificacionesCount={notificacionesHoy} />
 
-        {/* Alerta de Inactividad Actual */}
+        {/* Aviso de inactividad actual */}
         {inactividadActualMin >= 30 && (
-          <div className="bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-400 p-4 rounded-2xl flex items-start gap-3 shadow-sm animate-in slide-in-from-top-4 duration-300">
-            <div className="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0 text-amber-600 dark:text-amber-400">
-              <Clock className="w-5 h-5 animate-pulse" />
-            </div>
+          <div role="status" className="flex items-start gap-3 rounded-xl border border-warning/25 bg-warning/5 p-4 animate-in fade-in slide-in-from-top-2 duration-300">
+            <Clock className="size-5 text-warning shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-bold leading-tight">Alerta de Inactividad</p>
-              <p className="text-xs text-amber-700/80 dark:text-amber-400/80 mt-1">
-                Llevas más de <span className="font-bold">{inactividadActualMin >= 60 ? `${Math.floor(inactividadActualMin / 60)}h ${inactividadActualMin % 60}m` : `${inactividadActualMin} min`}</span> sin registrar visitas o actividades. Recuerda reportar tu labor en curso.
-              </p>
+              <p className="text-sm font-semibold">Llevas {fmtDuracion(inactividadActualMin)} sin registrar</p>
+              <p className="text-[13px] text-muted-foreground mt-0.5">Registra la visita o actividad en la que estás.</p>
             </div>
           </div>
         )}
 
-        {/* Alerta de Cumplimiento de Fin de Día */}
+        {/* Aviso de cumplimiento de fin de día */}
         {mostrarAlertaCumplimiento && (
-          <div className="bg-destructive/10 border border-destructive/20 text-destructive p-4 rounded-2xl flex items-start gap-3 shadow-sm animate-in slide-in-from-top-4 duration-300">
-            <div className="w-8 h-8 rounded-full bg-destructive/20 flex items-center justify-center shrink-0 text-destructive">
-              <ShieldAlert className="w-5 h-5" />
-            </div>
+          <div role="alert" className="flex items-start gap-3 rounded-xl border border-destructive/25 bg-destructive/5 p-4 animate-in fade-in slide-in-from-top-2 duration-300">
+            <ShieldAlert className="size-5 text-destructive shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-bold leading-tight">Acción Requerida: Informe Diario</p>
-              <p className="text-xs text-destructive/90 mt-1">
-                Hemos detectado que te has movilizado durante tu jornada, pero no has registrado 
-                {faltaTransporteDash && faltaAlmuerzoDash ? ' tu Movilización ni tu Almuerzo' : faltaTransporteDash ? ' tu tiempo de Movilización' : ' tu hora de Almuerzo'}.
-                Recuerda que esto es obligatorio y justifica tus horas laborables en el informe mensual.
+              <p className="text-sm font-semibold">Falta completar tu informe del día</p>
+              <p className="text-[13px] text-muted-foreground mt-0.5">
+                Te movilizaste durante la jornada pero no registraste
+                {faltaTransporteDash && faltaAlmuerzoDash ? ' tu movilización ni tu almuerzo' : faltaTransporteDash ? ' tu movilización' : ' tu almuerzo'}.
+                Es obligatorio para justificar tus horas.
               </p>
             </div>
           </div>
         )}
 
-        <section className="bg-card rounded-2xl shadow-sm border border-border p-5">
-          <MetaBar 
-            realizadas={visitasRealesCompletadas.length} 
-            meta={meta} 
-            justificado={justificado} 
+        {/* Meta del día */}
+        <section className="bg-card rounded-2xl border border-border sombra-suave p-5 animate-in fade-in slide-in-from-bottom-2 duration-500 fill-mode-both delay-75">
+          <MetaBar
+            realizadas={visitasRealesCompletadas.length}
+            meta={meta}
+            justificado={justificado}
             actividades={itemsCompletados.length - visitasRealesCompletadas.length}
             esFinDeSemana={esFinDeSemana}
           />
@@ -199,91 +202,74 @@ export default async function DashboardPage() {
 
         <ActiveVisitBlock visita={visitaActiva} />
 
-        <section className="space-y-3">
-          {/* Botones de acción principal */}
-          <div className="flex flex-col gap-3">
-            {!visitaActiva && (
-              <>
-                <Link href="/comerciales/visitas/nueva" className="block">
-                  <Button className="w-full h-14 text-base rounded-2xl shadow-sm hover:shadow-md transition-all font-semibold tracking-wide">
-                    <Plus className="w-5 h-5 mr-2" /> NUEVA VISITA
-                  </Button>
-                </Link>
-                
-                <NuevaActividadButton />
-              </>
+        {/* Acciones principales */}
+        {!visitaActiva && (
+          <section className="grid gap-2.5 animate-in fade-in slide-in-from-bottom-2 duration-500 fill-mode-both delay-150">
+            <Link href="/comerciales/visitas/nueva" className="block">
+              <Button className="w-full h-14 rounded-xl text-base font-semibold shadow-sm gap-2">
+                <Plus className="size-5" /> Nueva visita
+              </Button>
+            </Link>
+            <NuevaActividadButton />
+          </section>
+        )}
+
+        {/* Itinerario de hoy */}
+        <section className="animate-in fade-in duration-500 fill-mode-both delay-200">
+          <div className="flex items-baseline justify-between mb-3 px-1">
+            <h2 className="font-heading text-base font-semibold">Labores de hoy</h2>
+            {itemsCompletados.length > 0 && (
+              <span className="text-xs text-muted-foreground tabular">{itemsCompletados.length} registradas</span>
             )}
           </div>
-        </section>
 
-        <section>
-          <h2 className="text-sm font-bold text-muted-foreground tracking-wider mb-3">LABORES DE HOY</h2>
           {timelineOrdenado.length > 0 ? (
-            <div className="space-y-3">
-              {timelineOrdenado.map((item: any) => {
-                if (item.type === 'gap') {
-                  const formatHora = (isoStr: string) => {
-                    return new Date(isoStr).toLocaleTimeString('es-EC', {
-                      timeZone: 'America/Guayaquil',
-                      hour: '2-digit',
-                      minute: '2-digit'
-                    })
+            <Itinerario>
+                {timelineOrdenado.map((item: any) => {
+                  if (item.type === 'gap') {
+                    return (
+                      <ItinerarioHueco
+                        key={`gap-${item.start}`}
+                        desde={fmtHora(item.start)}
+                        hasta={fmtHora(item.end)}
+                        duracion={fmtDuracion(item.durationMin)}
+                      />
+                    )
                   }
-                  
-                  return (
-                    <div key={`gap-${item.start}`} className="bg-destructive/5 border border-destructive/20 rounded-2xl p-4 flex items-start gap-3 animate-in fade-in duration-300">
-                      <div className="w-8 h-8 rounded-full bg-destructive/10 text-destructive flex items-center justify-center shrink-0 mt-0.5">
-                        <Clock className="w-4 h-4" />
-                      </div>
-                      <div className="flex-1 space-y-1">
-                        <div className="flex justify-between items-baseline">
-                          <p className="text-xs font-black text-destructive uppercase tracking-wider">Período de Inactividad</p>
-                          <span className="text-[10px] font-bold text-destructive/80 bg-destructive/10 px-2 py-0.5 rounded-full">
-                            {item.durationMin >= 60 
-                              ? `${Math.floor(item.durationMin / 60)}h ${item.durationMin % 60}m` 
-                              : `${item.durationMin} min`}
-                          </span>
-                        </div>
-                        <p className="text-xs text-muted-foreground">
-                          No se registraron visitas ni actividades entre las {formatHora(item.start)} y las {formatHora(item.end)}.
-                        </p>
-                      </div>
-                    </div>
-                  )
-                }
 
-                // Tipo visita
-                const v = item.data
-                return (
-                  <VisitaCard 
-                    key={v.id} 
-                    visita={{
-                      id: v.id,
-                      agenciaNombre: v.es_actividad ? v.titulo_actividad : v.agencia?.nombre,
-                      hora_checkin: v.hora_checkin,
-                      hora_checkout: v.hora_checkout,
-                      duracion: v.hora_checkout ? `${Math.floor((new Date(v.hora_checkout).getTime() - new Date(v.hora_checkin).getTime()) / 60000)} min` : null,
-                      estado: v.estado,
-                      badgeGPS: (!v.es_actividad && (v.alerta_fraude_checkin || v.alerta_fraude_checkout)) ? { label: 'Lejos de la agencia', tipo: 'lejano' } : undefined,
-                      esActividad: v.es_actividad,
-                      observaciones: v.es_actividad 
-                        ? (v.titulo_actividad === 'Transporte / Movilización' && v.gps_lat && v.gps_lng && v.gps_lat_checkout && v.gps_lng_checkout
-                            ? `Distancia recorrida: ${(calcularDistanciaMetros(v.gps_lat, v.gps_lng, v.gps_lat_checkout, v.gps_lng_checkout) / 1000).toFixed(2)} km. ${v.observaciones || ''}`
-                            : v.observaciones)
-                        : (v.temas && v.temas.length > 0 ? `${v.temas.join(', ')}${v.temas_texto_libre ? `: ${v.temas_texto_libre}` : ''}` : v.observaciones)
-                    }} 
-                  />
-                )
-              })}
-            </div>
+                  const v = item.data
+                  return (
+                    <VisitaCard
+                      key={v.id}
+                      visita={{
+                        id: v.id,
+                        agenciaNombre: v.es_actividad ? v.titulo_actividad : v.agencia?.nombre,
+                        hora_checkin: v.hora_checkin,
+                        hora_checkout: v.hora_checkout,
+                        duracion: v.hora_checkout ? fmtDuracion(Math.floor((new Date(v.hora_checkout).getTime() - new Date(v.hora_checkin).getTime()) / 60000)) : null,
+                        estado: v.estado,
+                        badgeGPS: (!v.es_actividad && (v.alerta_fraude_checkin || v.alerta_fraude_checkout)) ? { label: 'Lejos de la agencia', tipo: 'lejano' } : undefined,
+                        esActividad: v.es_actividad,
+                        observaciones: v.es_actividad
+                          ? (v.titulo_actividad === 'Transporte / Movilización' && v.gps_lat && v.gps_lng && v.gps_lat_checkout && v.gps_lng_checkout
+                              ? `Distancia recorrida: ${(calcularDistanciaMetros(v.gps_lat, v.gps_lng, v.gps_lat_checkout, v.gps_lng_checkout) / 1000).toFixed(2)} km. ${v.observaciones || ''}`
+                              : v.observaciones)
+                          : (v.temas && v.temas.length > 0 ? `${v.temas.join(', ')}${v.temas_texto_libre ? `: ${v.temas_texto_libre}` : ''}` : v.observaciones)
+                      }}
+                    />
+                  )
+                })}
+            </Itinerario>
           ) : (
-            <div className="text-center py-6 bg-card rounded-2xl border border-border">
-              <p className="text-muted-foreground">Aún no hay labores completadas hoy</p>
+            <div className="rounded-2xl border border-dashed border-border bg-card/50 px-6 py-10 text-center">
+              <Briefcase className="size-6 text-muted-foreground/60 mx-auto" />
+              <p className="font-heading text-[15px] font-semibold mt-3">Tu itinerario de hoy está vacío</p>
+              <p className="text-[13px] text-muted-foreground mt-1">Cuando cierres una visita o actividad aparecerá aquí.</p>
             </div>
           )}
         </section>
 
-        <div className="h-6" />
+        <div className="h-4" />
       </div>
     </div>
   )

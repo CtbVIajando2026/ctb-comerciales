@@ -1,5 +1,5 @@
-import { Progress } from "@/components/ui/progress"
-import { CheckCircle2 } from "lucide-react"
+import { CheckCircle2, CalendarCheck2 } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 interface MetaBarProps {
   realizadas: number
@@ -9,82 +9,94 @@ interface MetaBarProps {
   esFinDeSemana?: boolean
 }
 
+/** Meta del día: un segmento por visita (como las escalas de un itinerario). */
 export function MetaBar({ realizadas, meta, justificado, actividades = 0, esFinDeSemana = false }: MetaBarProps) {
   if (justificado) {
     return (
-      <div className="w-full flex items-center gap-2 p-3 bg-muted rounded-lg border border-border">
-        <CheckCircle2 className="text-success w-5 h-5" />
-        <span className="text-sm font-medium">Día justificado</span>
+      <div className="flex items-center gap-3">
+        <div className="grid place-items-center size-10 rounded-full bg-success/10 text-success shrink-0">
+          <CheckCircle2 className="size-5" />
+        </div>
+        <div>
+          <p className="font-heading text-base font-semibold">Día justificado</p>
+          <p className="text-sm text-muted-foreground">Hoy no se te exige la meta de visitas.</p>
+        </div>
       </div>
     )
   }
 
   if (esFinDeSemana && realizadas === 0 && actividades === 0) {
     return (
-      <div className="w-full text-center p-4 bg-muted/50 rounded-lg border border-border">
-        <p className="text-sm font-bold text-foreground">¡Es Fin de Semana!</p>
-        <p className="text-xs text-muted-foreground mt-1">Puedes registrar visitas o actividades extra si lo necesitas.</p>
+      <div className="flex items-center gap-3">
+        <div className="grid place-items-center size-10 rounded-full bg-muted text-muted-foreground shrink-0">
+          <CalendarCheck2 className="size-5" />
+        </div>
+        <div>
+          <p className="font-heading text-base font-semibold">Fin de semana</p>
+          <p className="text-sm text-muted-foreground">Puedes registrar visitas o actividades extra si lo necesitas.</p>
+        </div>
       </div>
     )
   }
 
-  const porcentaje = meta > 0 ? Math.min(100, (realizadas / meta) * 100) : 100
-  
-  let colorClass = "bg-error"
-  let textColorClass = "text-error"
-  
-  if (porcentaje >= 100) {
-    colorClass = "bg-success"
-    textColorClass = "text-success"
-  } else if (porcentaje >= 66) {
-    colorClass = "bg-success/70" // Un verde claro
-    textColorClass = "text-success/90"
-  } else if (porcentaje >= 33) {
-    colorClass = "bg-warning"
-    textColorClass = "text-warning"
-  }
+  const tieneMeta = !esFinDeSemana && meta > 0
+  const cumplida = tieneMeta && realizadas >= meta
+  const faltan = tieneMeta ? Math.max(0, meta - realizadas) : 0
+  // Con metas muy altas los segmentos serían demasiado finos: se usa barra continua
+  const segmentado = tieneMeta && meta <= 12
 
   return (
-    <div className="space-y-4">
-      <div className="flex justify-between items-end mb-1">
-        <div className="space-y-1">
-          <p className="text-[11px] font-bold text-muted-foreground tracking-widest uppercase">
-            {esFinDeSemana ? 'LABORES EXTRA (FIN DE SEMANA)' : (!meta ? 'LABORES DEL DÍA' : 'META DEL DÍA')}
+    <div>
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+            {esFinDeSemana ? 'Labores extra' : tieneMeta ? 'Meta del día' : 'Labores del día'}
           </p>
-          <div className="flex items-center gap-3">
-            <p className="text-4xl font-black">
-              {realizadas} 
-              {!esFinDeSemana && meta > 0 && <><span className="text-2xl text-muted-foreground/50 mx-1">/</span><span className="text-3xl">{meta}</span></>}
-            </p>
-            
-            {esFinDeSemana ? (
-              <span className="text-xs font-bold bg-primary/20 text-primary px-2.5 py-1 rounded-md uppercase tracking-wider">
-                ¡Extra!
-              </span>
-            ) : !meta ? null : porcentaje < 100 ? (
-              <span className="text-xs font-bold bg-muted px-2.5 py-1 rounded-md text-muted-foreground uppercase tracking-wider">
-                Te faltan: {meta - realizadas}
-              </span>
-            ) : (
-              <span className="text-xs font-bold bg-success/20 text-success px-2.5 py-1 rounded-md uppercase tracking-wider">
-                ¡Meta cumplida!
-              </span>
-            )}
-          </div>
+          <p className="font-heading font-semibold tracking-tight tabular mt-1 leading-none">
+            <span className="text-[40px]">{realizadas}</span>
+            {tieneMeta && <span className="text-xl text-muted-foreground"> / {meta} visitas</span>}
+          </p>
         </div>
+        {tieneMeta && (
+          <span
+            className={cn(
+              'text-xs font-medium rounded-full px-2.5 py-1 border',
+              cumplida ? 'bg-success/10 text-success border-success/20' : 'bg-muted text-muted-foreground border-border'
+            )}
+          >
+            {cumplida ? 'Meta cumplida' : `Faltan ${faltan}`}
+          </span>
+        )}
       </div>
-      
-      {!esFinDeSemana && (
-        <Progress value={porcentaje} className="h-3 rounded-full" indicatorClassName={colorClass} />
+
+      {tieneMeta && (
+        segmentado ? (
+          <div className="flex gap-1.5 mt-4" role="progressbar" aria-valuemin={0} aria-valuemax={meta} aria-valuenow={Math.min(realizadas, meta)} aria-label="Avance de la meta del día">
+            {Array.from({ length: meta }, (_, i) => (
+              <span
+                key={i}
+                className={cn(
+                  'h-2 flex-1 rounded-full transition-colors duration-500',
+                  i < realizadas ? (cumplida ? 'bg-success' : 'bg-primary') : 'bg-muted'
+                )}
+                style={{ transitionDelay: `${i * 60}ms` }}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="h-2 mt-4 rounded-full bg-muted overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={meta} aria-valuenow={Math.min(realizadas, meta)}>
+            <div className={cn('h-full rounded-full transition-all duration-700', cumplida ? 'bg-success' : 'bg-primary')} style={{ width: `${Math.min(100, (realizadas / meta) * 100)}%` }} />
+          </div>
+        )
       )}
 
       {actividades > 0 && (
-        <div className="mt-4 pt-3 border-t border-border flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-primary" />
-            <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Actividades Registradas</p>
-          </div>
-          <p className="text-sm font-black">{actividades}</p>
+        <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-sm">
+          <span className="flex items-center gap-2 text-muted-foreground">
+            <span className="size-1.5 rounded-full bg-ctb-orange" />
+            Actividades internas
+          </span>
+          <span className="font-semibold tabular">{actividades}</span>
         </div>
       )}
     </div>

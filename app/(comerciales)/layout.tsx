@@ -49,7 +49,7 @@ export default async function ComercialesLayout({
   }
 
   return (
-    <div className="flex h-[100dvh] bg-muted/20 relative">
+    <div className="flex h-[100dvh] bg-background relative">
       <OfflineIndicator />
       <OfflineSyncManager />
       <LiveLocationTracker />

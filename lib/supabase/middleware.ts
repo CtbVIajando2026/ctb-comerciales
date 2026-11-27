@@ -34,8 +34,10 @@ export async function updateSession(request: NextRequest) {
   // Protección de rutas
   const isAuthRoute = request.nextUrl.pathname === '/login' || request.nextUrl.pathname === '/'
   const isCronRoute = request.nextUrl.pathname.startsWith('/api/cron')
+  // Vista previa de diseño con datos de ejemplo: solo en desarrollo, sin sesión
+  const isPreviewDev = process.env.NODE_ENV !== 'production' && request.nextUrl.pathname.startsWith('/preview')
 
-  if (!user && !isAuthRoute && !isCronRoute) {
+  if (!user && !isAuthRoute && !isCronRoute && !isPreviewDev) {
     // No hay usuario, redirigir al login
     const url = request.nextUrl.clone()
     url.pathname = '/login'

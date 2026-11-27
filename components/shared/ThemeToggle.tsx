@@ -5,29 +5,26 @@ import { Sun, Moon } from "lucide-react"
 import { useEffect, useState } from "react"
 
 export function ThemeToggle({ className }: { className?: string }) {
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
 
-  // Avoid hydration mismatch
+  // Evitar desajuste de hidratación: el tema solo se conoce en el cliente
   useEffect(() => {
     setMounted(true)
   }, [])
 
   if (!mounted) {
-    return <div className={`w-9 h-9 opacity-0 ${className}`} /> // placeholder
+    return <div className={`size-10 ${className || ''}`} aria-hidden />
   }
 
+  const oscuro = resolvedTheme === "dark"
   return (
     <button
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className={`p-2 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 dark:bg-black/10 dark:border-white/10 dark:hover:bg-white/10 transition-colors backdrop-blur-md flex items-center justify-center ${className || ''}`}
-      aria-label="Toggle theme"
+      onClick={() => setTheme(oscuro ? "light" : "dark")}
+      className={`grid place-items-center size-10 rounded-full border border-border bg-card hover:bg-muted transition-colors ${className || ''}`}
+      aria-label={oscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
     >
-      {theme === "dark" ? (
-        <Sun className="w-5 h-5 text-amber-400" />
-      ) : (
-        <Moon className="w-5 h-5 text-indigo-400 dark:text-indigo-300" />
-      )}
+      {oscuro ? <Sun className="size-[18px] text-ctb-orange" /> : <Moon className="size-[18px] text-foreground/70" />}
     </button>
   )
 }

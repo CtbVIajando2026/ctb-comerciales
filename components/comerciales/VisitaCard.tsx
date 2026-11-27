@@ -1,5 +1,7 @@
-import { MapPin, Clock, Map, Briefcase } from "lucide-react"
+import { MapPin, Briefcase, Building2, ChevronRight } from "lucide-react"
 import Link from "next/link"
+import { cn } from "@/lib/utils"
+import { COLUMNAS_ITINERARIO, NodoItinerario } from "./Itinerario"
 
 interface VisitaCardProps {
   visita: {
@@ -15,59 +17,55 @@ interface VisitaCardProps {
   }
 }
 
+const fmtHora = new Intl.DateTimeFormat('es-EC', { timeZone: 'America/Guayaquil', hour: '2-digit', minute: '2-digit', hour12: false })
+const hora = (iso: string | null) => (iso ? fmtHora.format(new Date(iso)) : '')
+
+/** Fila del itinerario de "Labores de hoy": hora | nodo en la ruta | tarjeta. */
 export function VisitaCard({ visita }: VisitaCardProps) {
   const enCurso = visita.estado === 'abierta'
-
-  const formatTime = (timeStr: string | null) => {
-    if (!timeStr) return ''
-    const d = new Date(timeStr)
-    return d.toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' })
-  }
-
-  const checkinTime = formatTime(visita.hora_checkin)
-  const checkoutTime = formatTime(visita.hora_checkout)
+  const Icono = visita.esActividad ? Briefcase : Building2
 
   return (
-    <Link href={`/comerciales/visitas/${visita.id}`} className="block">
-      <div className={`p-4 rounded-xl border transition-colors hover:bg-muted/50 ${enCurso ? 'border-primary bg-primary/5' : 'border-border bg-card'} mb-3 shadow-sm`}>
-        <div className="flex justify-between items-start mb-2">
-          <h3 className="font-semibold text-lg">{visita.agenciaNombre}</h3>
-          {enCurso ? (
-            <span className="text-xs font-medium bg-primary/10 text-primary px-2 py-1 rounded-full animate-pulse">
-              En curso
-            </span>
-          ) : (
-            <div className="flex items-center text-xs text-muted-foreground font-medium bg-muted px-2 py-1 rounded-full">
-              <Clock className="w-3 h-3 mr-1" />
-              {visita.duracion}
-            </div>
-          )}
-        </div>
-
-        <div className="flex items-center text-sm text-muted-foreground mb-3">
-          {visita.esActividad ? (
-            <Briefcase className="w-4 h-4 mr-1 text-primary" />
-          ) : (
-            <MapPin className="w-4 h-4 mr-1 text-primary" />
-          )}
-          {enCurso ? `Inicio: ${checkinTime}` : `${checkinTime} — ${checkoutTime}`}
-        </div>
-
-        {visita.observaciones && !enCurso && (
-          <div className="mb-2 text-xs text-muted-foreground italic line-clamp-1 border-l-2 border-border pl-2">
-            &ldquo;{visita.observaciones}&rdquo;
-          </div>
-        )}
-
-        {visita.badgeGPS && !visita.esActividad && (
-          <div className="mt-2 text-xs flex items-center">
-            <Map className="w-3 h-3 mr-1" />
-            <span className="font-medium text-warning">
-              {visita.badgeGPS.label}
-            </span>
-          </div>
+    <li className={COLUMNAS_ITINERARIO}>
+      <div className="pt-3.5 text-right">
+        <p className="text-[13px] font-semibold tabular leading-none">{hora(visita.hora_checkin)}</p>
+        {visita.hora_checkout && (
+          <p className="text-[11px] text-muted-foreground tabular mt-1">{hora(visita.hora_checkout)}</p>
         )}
       </div>
-    </Link>
+
+      <NodoItinerario tono={visita.esActividad ? 'actividad' : 'primary'} />
+
+      <Link
+        href={`/comerciales/visitas/${visita.id}`}
+        className="group block min-w-0 bg-card rounded-xl border border-border sombra-suave p-3.5 hover:border-primary/30 transition-colors"
+      >
+        <div className="flex items-start gap-2.5">
+          <Icono className={cn('size-4 mt-0.5 shrink-0', visita.esActividad ? 'text-ctb-orange' : 'text-primary')} />
+          <div className="flex-1 min-w-0">
+            <div className="flex items-start justify-between gap-2">
+              <h3 className="font-heading text-[15px] font-semibold leading-snug truncate">{visita.agenciaNombre}</h3>
+              <span className={cn(
+                'shrink-0 text-[11px] font-medium rounded-full px-2 py-0.5 tabular',
+                enCurso ? 'bg-accent text-primary' : 'bg-muted text-muted-foreground'
+              )}>
+                {enCurso ? 'En curso' : visita.duracion}
+              </span>
+            </div>
+
+            {visita.observaciones && !enCurso && (
+              <p className="text-[13px] text-muted-foreground mt-1 line-clamp-2 break-words">{visita.observaciones}</p>
+            )}
+
+            {visita.badgeGPS && !visita.esActividad && (
+              <p className="flex items-center gap-1 text-xs font-medium text-warning mt-1.5">
+                <MapPin className="size-3" /> {visita.badgeGPS.label}
+              </p>
+            )}
+          </div>
+          <ChevronRight className="size-4 text-muted-foreground/50 shrink-0 mt-0.5 transition-transform group-hover:translate-x-0.5" />
+        </div>
+      </Link>
+    </li>
   )
 }
