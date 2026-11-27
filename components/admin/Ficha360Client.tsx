@@ -68,7 +68,7 @@ function Kpi({ icono: Icono, label, valor, pie }: { icono: React.ElementType, la
         <p className="text-[13px] text-muted-foreground">{label}</p>
         <Icono className="size-4 text-muted-foreground" />
       </div>
-      <p className="font-heading text-3xl font-semibold tabular tracking-tight mt-2">{valor}</p>
+      <p className="font-heading text-[26px] leading-tight font-semibold tabular tracking-tight mt-2 whitespace-nowrap">{valor}</p>
       <div className="mt-1 min-h-4">{pie}</div>
     </div>
   )
@@ -132,6 +132,7 @@ export function Ficha360Client({ datos }: { datos: Datos }) {
   const [desde, setDesde] = useState(periodo.desde)
   const [hasta, setHasta] = useState(periodo.hasta)
   const [verTabla, setVerTabla] = useState(false)
+  const [todas, setTodas] = useState(false)
 
   const ir = (id: string, d: string, h: string) => router.push(`/admin/comerciales/${id}/ficha?desde=${d}&hasta=${h}`)
 
@@ -144,7 +145,7 @@ export function Ficha360Client({ datos }: { datos: Datos }) {
   return (
     <div className="max-w-7xl mx-auto space-y-6 pb-20 print:pb-0">
       {/* Encabezado */}
-      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <header className="flex flex-col 2xl:flex-row 2xl:items-end justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
           <Link href="/admin/comerciales" aria-label="Volver" className="grid place-items-center size-10 rounded-full border border-border bg-card hover:bg-muted shrink-0 print:hidden">
             <ArrowLeft className="size-[18px]" />
@@ -254,7 +255,7 @@ export function Ficha360Client({ datos }: { datos: Datos }) {
                 <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-[var(--chart-2)]" /> Actividades internas</span>
                 {meta > 0 && <span className="flex items-center gap-1.5"><span className="w-3 border-t border-dashed border-foreground/50" /> Meta ({meta})</span>}
               </div>
-              <div className="h-64" role="img" aria-label={`Visitas por día: ${f.serie.map(d => `${fmtFecha(d.dia)} ${d.visitas}`).join(', ')}`}>
+              <div className="h-72" role="img" aria-label={`Visitas por día: ${f.serie.map(d => `${fmtFecha(d.dia)} ${d.visitas}`).join(', ')}`}>
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={f.serie} margin={{ top: 8, right: 4, bottom: 0, left: -20 }} barCategoryGap="22%">
                     <CartesianGrid vertical={false} stroke="var(--border)" />
@@ -298,7 +299,7 @@ export function Ficha360Client({ datos }: { datos: Datos }) {
 
       {/* Agencias */}
       <Seccion titulo="Agencias visitadas" icono={Building2}
-        accion={<span className="text-xs text-muted-foreground">Ventas por agencia: próximamente (conexión con el sistema de ventas)</span>}>
+        accion={f.tablaAgencias.length > 10 ? <button onClick={() => setTodas(v => !v)} className="text-xs font-medium text-primary hover:underline print:hidden">{todas ? 'Ver solo las 10 principales' : `Ver las ${f.tablaAgencias.length}`}</button> : undefined}>
         {f.tablaAgencias.length ? (
           <div className="overflow-x-auto -mx-5">
             <table className="w-full text-sm">
@@ -314,7 +315,7 @@ export function Ficha360Client({ datos }: { datos: Datos }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                {f.tablaAgencias.map(a => (
+                {(todas ? f.tablaAgencias : f.tablaAgencias.slice(0, 10)).map(a => (
                   <tr key={a.id} className="hover:bg-muted/40">
                     <td className="px-5 py-2.5">
                       <Link href={`/admin/agencias/${a.id}`} className="font-medium hover:text-primary hover:underline">{a.nombre}</Link>

@@ -299,6 +299,14 @@ export function DirectorioComercialesClient({ initialData, isComercialView = fal
                           Métricas
                         </Link>
                       )}
+                      {!isAdmin && (
+                        <Link 
+                          href={`/admin/comerciales/${user.id}/ficha`}
+                          className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-bold py-2.5 rounded-xl transition-colors flex items-center justify-center"
+                        >
+                          Ficha 360
+                        </Link>
+                      )}
                     </div>
                   )}
                 </div>
