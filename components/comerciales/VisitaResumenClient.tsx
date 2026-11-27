@@ -81,6 +81,12 @@ export function VisitaResumenClient({ visita }: { visita: any }) {
       </header>
 
       <main className="p-4 space-y-6 max-w-lg mx-auto">
+        {visita.estado === 'cerrada_sistema' && (
+          <div className="bg-muted border border-border p-4 rounded-2xl text-sm text-muted-foreground">
+            <p className="font-bold text-foreground mb-1">Cerrada por el sistema</p>
+            Esta visita quedó abierta sin check-out y se cerró administrativamente. No cuenta como visita completada.
+          </div>
+        )}
         {/* Agencia y Estado */}
         <section className="bg-card p-5 rounded-2xl shadow-sm border border-border">
           <div className="flex items-center justify-between mb-2">

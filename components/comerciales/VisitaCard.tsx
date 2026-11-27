@@ -55,7 +55,7 @@ export function VisitaCard({ visita }: VisitaCardProps) {
 
         {visita.observaciones && !enCurso && (
           <div className="mb-2 text-xs text-muted-foreground italic line-clamp-1 border-l-2 border-border pl-2">
-            "{visita.observaciones}"
+            &ldquo;{visita.observaciones}&rdquo;
           </div>
         )}
 

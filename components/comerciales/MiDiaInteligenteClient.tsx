@@ -264,7 +264,7 @@ export function MiDiaInteligenteClient({ visitas: visitasIniciales }: MiDiaIntel
   const diasRango = useMemo(() => {
     const dInicio = new Date(fechaInicio)
     const dFin = new Date(fechaFin)
-    let diff = Math.round((dFin.getTime() - dInicio.getTime()) / (1000 * 3600 * 24)) + 1
+    const diff = Math.round((dFin.getTime() - dInicio.getTime()) / (1000 * 3600 * 24)) + 1
     return diff < 1 || isNaN(diff) ? 1 : diff
   }, [fechaInicio, fechaFin])
 

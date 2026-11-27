@@ -3,6 +3,7 @@
 import { createClient, createAdminClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
 import { calcularDistanciaMetros, UMBRAL_ALERTA_GPS_M } from '@/lib/geolocation'
+import { enHorarioLaboralEcuador } from '@/lib/timeTracking'
 
 // --- AGENCIAS Y CONTACTOS ---
 
@@ -103,10 +104,23 @@ export async function iniciarVisita(data: {
         const latAgencia = agencia.gps_lat_referencia || agencia.gps_lat_registro
         const lngAgencia = agencia.gps_lng_referencia || agencia.gps_lng_registro
         if (latAgencia && lngAgencia) {
-          distanciaCheckin = calcularDistanciaMetros(data.gps_lat, data.gps_lng, latAgencia, lngAgencia)
+          distanciaCheckin = calcularDistanciaMetros(data.gps_lat, data.gps_lng, Number(latAgencia), Number(lngAgencia))
           if (distanciaCheckin > UMBRAL_ALERTA_GPS_M) {
             alertaFraudeCheckin = true
           }
+        } else {
+          // La agencia no tiene coordenadas: se aprenden del primer check-in
+          // (el trigger SQL que lo hacía no existe en producción)
+          const { error: errAprender } = await supabase
+            .from('agencias')
+            .update({
+              gps_lat_referencia: data.gps_lat,
+              gps_lng_referencia: data.gps_lng,
+              gps_referencia_fuente: 'visita_auto',
+              updated_at: new Date().toISOString()
+            })
+            .eq('id', data.agencia_id)
+          if (errAprender) console.error("No se pudieron aprender las coordenadas de la agencia:", errAprender.message)
         }
       }
     }
@@ -203,7 +217,7 @@ export async function cerrarVisita(visitaId: string, data: {
         const latAgencia = agencia.gps_lat_referencia || agencia.gps_lat_registro
         const lngAgencia = agencia.gps_lng_referencia || agencia.gps_lng_registro
         if (latAgencia && lngAgencia) {
-          distanciaCheckout = calcularDistanciaMetros(data.gps_lat_checkout, data.gps_lng_checkout, latAgencia, lngAgencia)
+          distanciaCheckout = calcularDistanciaMetros(data.gps_lat_checkout, data.gps_lng_checkout, Number(latAgencia), Number(lngAgencia))
           if (distanciaCheckout > UMBRAL_ALERTA_GPS_M) {
             alertaFraudeCheckout = true
           }
@@ -665,6 +679,9 @@ export async function obtenerDirectorioEquipoComercial() {
 }
 
 export async function actualizarUbicacionTiempoReal(lat: number, lng: number) {
+  // Doble control en el servidor: no guardar ubicaciones fuera de la jornada laboral
+  if (!enHorarioLaboralEcuador()) return { success: false, error: "Fuera de horario laboral" }
+
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) throw new Error("No autenticado")

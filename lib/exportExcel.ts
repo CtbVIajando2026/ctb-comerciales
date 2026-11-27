@@ -636,7 +636,7 @@ export async function exportToExcel(rows: ExcelRow[], filename: string, rawVisit
       let isAtraso = false;
       let isSalidaPronto = false;
 
-      let alertas = [];
+      const alertas = [];
       if (primer !== 'N/A') {
         const horaPrimer = parseInt(primer.split(':')[0]);
         const isPM = primer.toLowerCase().includes('p');

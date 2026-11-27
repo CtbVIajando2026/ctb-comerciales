@@ -104,7 +104,7 @@ export function AgenciaBuscador({ onSelect, onCrearNueva }: AgenciaBuscadorProps
       {!buscando && haBuscado && resultados.length === 0 && (
         <div className="text-center p-6 bg-card border border-border rounded-xl">
           <Building2 className="w-8 h-8 text-muted-foreground mx-auto mb-2" />
-          <p className="font-medium">No encontramos "{query}"</p>
+          <p className="font-medium">No encontramos &ldquo;{query}&rdquo;</p>
           <p className="text-sm text-muted-foreground mt-1">Usa el botón de arriba para registrarla</p>
         </div>
       )}

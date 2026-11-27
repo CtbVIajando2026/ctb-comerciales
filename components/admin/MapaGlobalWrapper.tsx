@@ -1,5 +1,6 @@
 'use client'
 
+import { etiquetaEstado, claseEstado } from '@/lib/estadoVisita'
 import dynamic from 'next/dynamic'
 import { RefreshCcw, Filter, MapPin, AlertTriangle, Clock, CheckCircle2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
@@ -310,8 +311,8 @@ export function MapaGlobalWrapper({
                       </p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${esActiva ? 'bg-primary/10 text-primary' : 'bg-success/10 text-success'}`}>
-                        {esActiva ? 'En Ruta' : 'Completada'}
+                      <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${claseEstado(v.estado)}`}>
+                        {etiquetaEstado(v.estado)}
                       </span>
                       {esFraude && (
                         <span className="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-destructive/10 text-destructive flex items-center">

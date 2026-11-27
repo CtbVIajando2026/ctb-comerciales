@@ -83,3 +83,17 @@ export function calcularHorasMuertas(
 
   return Math.floor(totalMinutosMuertos);
 }
+
+/**
+ * true si ahora es horario laboral en Ecuador: lunes a viernes de 08:00 a 19:00.
+ * Se usa para no registrar la ubicación en vivo fuera del trabajo.
+ */
+export function enHorarioLaboralEcuador(fecha: Date = new Date()): boolean {
+  const partes = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Guayaquil', weekday: 'short', hour: 'numeric', hour12: false
+  }).formatToParts(fecha)
+  const dia = partes.find(p => p.type === 'weekday')?.value
+  const hora = Number(partes.find(p => p.type === 'hour')?.value) % 24
+  if (dia === 'Sat' || dia === 'Sun') return false
+  return hora >= 8 && hora < 19
+}

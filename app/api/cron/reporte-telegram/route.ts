@@ -208,7 +208,7 @@ export async function GET(req: NextRequest) {
 
     let totalVisitas = 0
     let totalAlertas = 0
-    let lineas: string[] = []
+    const lineas: string[] = []
 
     lineas.push(`📊 *Resumen de Visitas — ${label}*\n`)
 

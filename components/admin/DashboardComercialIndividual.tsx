@@ -1,5 +1,6 @@
 'use client'
 
+import { etiquetaEstado, claseEstado } from '@/lib/estadoVisita'
 import { useState, useMemo } from 'react'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, Cell } from 'recharts'
 import { ArrowLeft, MapPin, Target, CalendarDays, Search, Filter, ShieldAlert, Building2, Briefcase, FileText, Printer, Download, Clock, Map, List, AlertTriangle, Activity, ChevronLeft, ChevronRight } from 'lucide-react'
@@ -137,7 +138,7 @@ export function DashboardComercialIndividual({ usuario, visitas }: DashboardCome
     const calcMinutos = (lista: any[]) => {
       return lista.reduce((acc, curr) => {
         if (curr.hora_checkin && curr.hora_checkout) {
-          let mins = Math.floor((new Date(curr.hora_checkout).getTime() - new Date(curr.hora_checkin).getTime()) / 60000)
+          const mins = Math.floor((new Date(curr.hora_checkout).getTime() - new Date(curr.hora_checkin).getTime()) / 60000)
           return acc + mins
         }
         return acc
@@ -399,7 +400,7 @@ export function DashboardComercialIndividual({ usuario, visitas }: DashboardCome
                         </div>
                       </td>
                       <td className="px-4 py-3 text-center">
-                        <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${v.estado === 'completada' ? 'bg-success/10 text-success' : 'bg-primary/10 text-primary'}`}>{v.estado}</span>
+                        <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${claseEstado(v.estado)}`}>{etiquetaEstado(v.estado)}</span>
                       </td>
                       <td className="px-4 py-3 text-right">
                         {isNovedad ? (

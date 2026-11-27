@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import { actualizarUbicacionTiempoReal } from '@/app/(comerciales)/actions'
+import { enHorarioLaboralEcuador } from '@/lib/timeTracking'
 
 export function LiveLocationTracker() {
   useEffect(() => {
@@ -15,6 +16,8 @@ export function LiveLocationTracker() {
     }
 
     const solicitarUbicacion = () => {
+      // Solo en jornada laboral (lun-vie 08:00-19:00 Ecuador)
+      if (!enHorarioLaboralEcuador()) return
       if ('geolocation' in navigator) {
         navigator.geolocation.getCurrentPosition(
           enviarUbicacion,

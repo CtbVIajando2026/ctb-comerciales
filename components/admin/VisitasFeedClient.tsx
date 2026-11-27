@@ -345,7 +345,7 @@ export function VisitasFeedClient({
                     
                     {v.observaciones && (
                       <p className="text-sm text-foreground bg-background border border-border p-3 rounded-xl mt-2">
-                        "{v.observaciones}"
+                        &ldquo;{v.observaciones}&rdquo;
                       </p>
                     )}
                     

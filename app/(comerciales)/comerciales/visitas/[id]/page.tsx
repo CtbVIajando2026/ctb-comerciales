@@ -29,7 +29,8 @@ export default async function VisitaActivaPage({ params }: { params: Promise<{ i
     return <div className="p-4">Visita no encontrada</div>
   }
 
-  if (visita.estado === 'completada') {
+  // Cualquier visita que ya no está abierta (completada o cerrada por sistema) se muestra como resumen
+  if (visita.estado !== 'abierta') {
     return <VisitaResumenClient visita={visita} />
   }
 

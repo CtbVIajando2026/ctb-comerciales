@@ -1,5 +1,6 @@
 'use client'
 
+import { etiquetaEstado, claseEstado } from '@/lib/estadoVisita'
 import { useState, useMemo } from 'react'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend, AreaChart, Area } from 'recharts'
 import { TrendingUp, Map, Award, Users, Filter, Calendar as CalendarIcon, Clock, Search, Briefcase, Download, Printer, ChevronLeft, ChevronRight } from 'lucide-react'
@@ -93,7 +94,7 @@ export function DashboardInteractivo({ data }: { data: any }) {
         map[dateStr].value += 1
       }
     })
-    let dataArray = Object.values(map).sort((a, b) => a.date.getTime() - b.date.getTime())
+    const dataArray = Object.values(map).sort((a, b) => a.date.getTime() - b.date.getTime())
     
     // Si solo hay 1 día, Recharts no dibuja la línea. Añadimos un día anterior con 0.
     if (dataArray.length === 1) {
@@ -648,7 +649,7 @@ export function DashboardInteractivo({ data }: { data: any }) {
                         <td className="px-4 py-2.5 font-bold truncate max-w-[150px]">{v.agencias?.nombre || 'Agencia Desc.'}</td>
                         <td className="px-4 py-2.5 text-muted-foreground">{format(new Date(v.created_at), "d MMM, HH:mm", { locale: es })}</td>
                         <td className="px-4 py-2.5">
-                          <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${v.estado === 'completada' ? 'bg-success/10 text-success' : 'bg-primary/10 text-primary'}`}>{v.estado}</span>
+                          <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${claseEstado(v.estado)}`}>{etiquetaEstado(v.estado)}</span>
                         </td>
                         <td className="px-4 py-2.5">
                           {(v.alerta_fraude_checkin || v.alerta_fraude_checkout) ? (
