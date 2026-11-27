@@ -17,7 +17,11 @@ export function JustificacionFormClient({ hoy }: { hoy: string }) {
 
     setEnviando(true)
     try {
-      await crearJustificacion({ fecha: hoy, tipo, descripcion })
+      const res = await crearJustificacion({ fecha: hoy, tipo, descripcion })
+      if (!res.success) {
+        toast.error("No se envió", { description: res.error || "Ocurrió un error al enviar la justificación." })
+        return
+      }
       toast.success("Enviado", { description: "Justificación enviada a administración." })
     } catch (error) {
       console.error(error)

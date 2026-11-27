@@ -2,7 +2,7 @@
 
 import { createClient, createAdminClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
-import { calcularDistanciaMetros } from '@/lib/geolocation'
+import { calcularDistanciaMetros, UMBRAL_ALERTA_GPS_M } from '@/lib/geolocation'
 
 // --- AGENCIAS Y CONTACTOS ---
 
@@ -104,7 +104,7 @@ export async function iniciarVisita(data: {
         const lngAgencia = agencia.gps_lng_referencia || agencia.gps_lng_registro
         if (latAgencia && lngAgencia) {
           distanciaCheckin = calcularDistanciaMetros(data.gps_lat, data.gps_lng, latAgencia, lngAgencia)
-          if (distanciaCheckin > 500) {
+          if (distanciaCheckin > UMBRAL_ALERTA_GPS_M) {
             alertaFraudeCheckin = true
           }
         }
@@ -204,7 +204,7 @@ export async function cerrarVisita(visitaId: string, data: {
         const lngAgencia = agencia.gps_lng_referencia || agencia.gps_lng_registro
         if (latAgencia && lngAgencia) {
           distanciaCheckout = calcularDistanciaMetros(data.gps_lat_checkout, data.gps_lng_checkout, latAgencia, lngAgencia)
-          if (distanciaCheckout > 500) {
+          if (distanciaCheckout > UMBRAL_ALERTA_GPS_M) {
             alertaFraudeCheckout = true
           }
         }

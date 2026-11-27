@@ -62,3 +62,12 @@ export function calcularDistanciaMetros(lat1: number, lon1: number, lat2: number
   // Convertir a Metros (1 milla = 1609.344 metros)
   return dist * 1609.344
 }
+
+/**
+ * Distancia (m) a la agencia a partir de la cual el check-in o check-out se marca
+ * con alerta (alerta_fraude_checkin / alerta_fraude_checkout). Es el criterio que
+ * ven el admin, el Excel y el dashboard del comercial.
+ * Nota: el trigger SQL calcular_verificacion_gps usa 300 m para su campo
+ * alerta_ubicacion, que la app no muestra.
+ */
+export const UMBRAL_ALERTA_GPS_M = 500

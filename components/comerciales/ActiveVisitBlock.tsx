@@ -11,7 +11,7 @@ interface ActiveVisitBlockProps {
     titulo_actividad?: string
     es_actividad?: boolean
     hora_checkin: string
-    alerta_ubicacion?: string
+    alerta_fraude_checkin?: boolean
   }
 }
 
@@ -70,10 +70,10 @@ export function ActiveVisitBlock({ visita }: ActiveVisitBlockProps) {
             <Clock className="w-4 h-4 mr-1 text-success" />
             <span className="font-mono font-medium text-foreground">{elapsed}</span>
           </div>
-          {visita.alerta_ubicacion && !visita.es_actividad && (
+          {visita.alerta_fraude_checkin && !visita.es_actividad && (
             <div className="flex items-center text-xs text-warning mt-1.5">
               <MapPin className="w-3 h-3 mr-1" />
-              <span>{visita.alerta_ubicacion}</span>
+              <span>Check-in lejos de la agencia</span>
             </div>
           )}
         </div>

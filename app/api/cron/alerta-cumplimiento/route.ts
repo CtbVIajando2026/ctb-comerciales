@@ -49,7 +49,7 @@ export async function GET(req: NextRequest) {
   const formatter = new Intl.DateTimeFormat('en-CA', { 
     timeZone: 'America/Guayaquil', year: 'numeric', month: '2-digit', day: '2-digit' 
   })
-  const fechaEcuador = formatter.format(ecDate)
+  const fechaEcuador = formatter.format(new Date())
   const diaSemana = ecDate.getDay()
 
   if (diaSemana === 0 || diaSemana === 6) {

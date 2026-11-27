@@ -264,7 +264,7 @@ export default async function DashboardPage() {
                       hora_checkout: v.hora_checkout,
                       duracion: v.hora_checkout ? `${Math.floor((new Date(v.hora_checkout).getTime() - new Date(v.hora_checkin).getTime()) / 60000)} min` : null,
                       estado: v.estado,
-                      badgeGPS: v.alerta_ubicacion ? { label: v.alerta_ubicacion, tipo: 'lejano' } : undefined,
+                      badgeGPS: (!v.es_actividad && (v.alerta_fraude_checkin || v.alerta_fraude_checkout)) ? { label: 'Lejos de la agencia', tipo: 'lejano' } : undefined,
                       esActividad: v.es_actividad,
                       observaciones: v.es_actividad 
                         ? (v.titulo_actividad === 'Transporte / Movilización' && v.gps_lat && v.gps_lng && v.gps_lat_checkout && v.gps_lng_checkout

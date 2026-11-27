@@ -50,7 +50,7 @@ export async function GET(req: NextRequest) {
     month: '2-digit', 
     day: '2-digit' 
   })
-  const fechaEcuador = formatter.format(ecDate) // YYYY-MM-DD
+  const fechaEcuador = formatter.format(new Date()) // YYYY-MM-DD
   const diaSemana = ecDate.getDay() // 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
   const hora = ecDate.getHours()
   const minutos = ecDate.getMinutes()
@@ -146,7 +146,9 @@ export async function GET(req: NextRequest) {
     }
 
     // Calcular minutos de inactividad
-    const diffMs = ecDate.getTime() - inicioInactividad.getTime()
+    // Date.now() es el instante real; ecDate es solo la "hora de pared" de Ecuador
+    // (en un servidor UTC queda 5 h atrás), así que no sirve para restar instantes.
+    const diffMs = Date.now() - inicioInactividad.getTime()
     const diffMinutes = diffMs / 1000 / 60
 
     // Si lleva más de 30 minutos inactivo
