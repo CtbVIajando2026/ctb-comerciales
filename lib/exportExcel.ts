@@ -469,7 +469,6 @@ export async function exportToExcel(rows: ExcelRow[], filename: string, rawVisit
   const countReuniones = rows.filter(r => r.Categoría === 'Reunión / Capacitación').length;
   const countAlmuerzo = rows.filter(r => r.Categoría === 'Almuerzo / Personal').length;
   const countOtras = rows.filter(r => r.Categoría === 'Actividad Interna (Otras)').length;
-  const countActividades = countAdmin + countReuniones + countAlmuerzo + countOtras;
 
   const addTotalRow = (rowNum: number, label: string, value: string, isBold: boolean = false, fontColor?: string) => {
     ws.mergeCells(`A${rowNum}:G${rowNum}`);
@@ -566,8 +565,6 @@ export async function exportToExcel(rows: ExcelRow[], filename: string, rawVisit
 
       const [fechaISO, comercialNombre] = key.split(':::');
       
-      const dDate = new Date(`${fechaISO}T12:00:00-05:00`);
-      const diaSem = dDate.getDay();
       // Ignorar fines de semana para la auditoría (si no queremos penalizarlos por no trabajar en domingo)
       // O podemos dejarlos, pero el calculo da 0 horas muertas
       

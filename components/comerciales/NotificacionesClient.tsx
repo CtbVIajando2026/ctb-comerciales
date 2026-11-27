@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Bell, CalendarHeart, PartyPopper, CalendarClock, ArrowRight, ChevronRight, MapPin } from "lucide-react"
+import { Bell, CalendarHeart, PartyPopper, CalendarClock, ChevronRight, MapPin } from "lucide-react"
 import Link from "next/link"
 import { Notificacion } from "@/app/(comerciales)/actions_notificaciones"
 

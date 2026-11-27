@@ -3,6 +3,7 @@ import { redirect } from "next/navigation"
 import { Bell } from "lucide-react"
 import { obtenerNotificaciones } from "@/app/(comerciales)/actions_notificaciones"
 import { NotificacionesClient } from "@/components/comerciales/NotificacionesClient"
+import { LogoCTB } from "@/components/shared/LogoCTB"
 
 export const dynamic = 'force-dynamic'
 
@@ -23,7 +24,7 @@ export default async function NotificacionesPage() {
           </h1>
           <p className="text-sm text-muted-foreground">Tus recordatorios para los próximos 7 días.</p>
         </div>
-        <img src="/logo.png" alt="CTB" className="h-16 w-auto object-contain drop-shadow-sm ml-4" />
+        <LogoCTB alt="CTB" className="h-16 w-auto object-contain drop-shadow-sm ml-4" tamano={64} />
       </header>
 
       <main className="p-4 space-y-6 max-w-lg mx-auto pb-32">

@@ -15,6 +15,8 @@ export function CumpleanosPopup({ notificacionesHoy }: { notificacionesHoy: Noti
       // Usar sessionStorage para que solo salga una vez por sesión (al abrir la app)
       const hasSeenPopup = sessionStorage.getItem('hasSeenBirthdayPopup')
       if (!hasSeenPopup) {
+        // sessionStorage solo existe en el navegador: se lee después de montar
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setIsOpen(true)
         sessionStorage.setItem('hasSeenBirthdayPopup', 'true')
       }

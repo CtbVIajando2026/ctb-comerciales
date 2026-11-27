@@ -1,0 +1,28 @@
+# Verificación automática en cada push y pull request a main:
+# tipos de TypeScript, linter y pruebas. Si algo falla, GitHub marca el commit
+# en rojo y avisa por correo (Vercel publica igual: revisar el aviso).
+name: Verificación
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Tipos (TypeScript)
+        run: npm run typecheck
+      - name: Linter
+        run: npm run lint
+      - name: Pruebas
+        run: npm test

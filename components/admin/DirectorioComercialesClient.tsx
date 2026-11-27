@@ -2,9 +2,8 @@
 
 import { useState, useMemo, useTransition, useEffect } from 'react'
 import Link from 'next/link'
-import { Plus, Search, MapPin, Phone, Target, Edit2, ShieldAlert, Award, CalendarDays, Filter, Trophy, Loader2 } from 'lucide-react'
+import { Search, MapPin, Phone, Target, Edit2, Award, CalendarDays, Filter, Trophy, Loader2 } from 'lucide-react'
 import { Input } from '@/components/ui/input'
-import { Button } from '@/components/ui/button'
 import { obtenerRankingAgregado } from '@/app/(admin)/rankingActions'
 
 export function DirectorioComercialesClient({ initialData, isComercialView = false }: { initialData: any[], isComercialView?: boolean }) {
@@ -25,7 +24,6 @@ export function DirectorioComercialesClient({ initialData, isComercialView = fal
   // Fetch new data when timeFilter changes
   useEffect(() => {
     // Avoid double fetching on mount because initialData already matches the default timeFilter
-    const defaultYm = `${new Intl.DateTimeFormat('en-US', { timeZone: 'America/Guayaquil', year: 'numeric' }).formatToParts(new Date()).find(p => p.type === 'year')?.value || '2026'}-${(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Guayaquil', month: 'numeric' }).formatToParts(new Date()).find(p => p.type === 'month')?.value || '07').padStart(2, '0')}`
     
     // We can just fetch it anyway to ensure consistency if the user changes it immediately
     startTransition(async () => {

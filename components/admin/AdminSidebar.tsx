@@ -33,17 +33,14 @@ const grupos: { titulo: string, links: { href: string, icon: typeof LayoutDashbo
   },
 ]
 
-import { useState, useEffect } from 'react'
+import { LogoCTB } from "@/components/shared/LogoCTB"
+import { useMontado } from "@/hooks/useMontado"
 
 export function AdminSidebar({ userName }: { userName: string }) {
   const pathname = usePathname()
   const router = useRouter()
   const supabase = createClient()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useMontado()
 
   const handleLogout = async () => {
     await supabase.auth.signOut()
@@ -54,7 +51,7 @@ export function AdminSidebar({ userName }: { userName: string }) {
     <aside className="hidden md:flex flex-col w-64 bg-card border-r border-border">
       {/* Marca */}
       <div className="flex items-center gap-3 px-5 h-16 border-b border-border">
-        <img src="/logo.png" alt="CTB" className="h-9 w-9 object-contain" />
+        <LogoCTB alt="CTB" className="h-9 w-9 object-contain" tamano={40} />
         <div className="leading-tight">
           <p className="font-heading text-[15px] font-semibold">CTB Comerciales</p>
           <p className="text-[11px] text-muted-foreground">Panel de administración</p>

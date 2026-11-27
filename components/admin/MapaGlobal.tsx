@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import { MapContainer, TileLayer, Marker, Popup, useMap, Polyline } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
 import { Building2, Clock, User, ShieldAlert, Timer, ExternalLink } from 'lucide-react'
 import Link from 'next/link'
 import { differenceInMinutes } from 'date-fns'
+import { useMontado } from "@/hooks/useMontado"
 
 // ─────────────────────────────────────────
 // Haversine distance helper
@@ -140,7 +141,6 @@ function FitBoundsAll({ positions }: { positions: [number, number][] }) {
 // ─────────────────────────────────────────
 const DEFAULT_CENTER: [number, number] = [-1.8312, -78.1834]
 const DEFAULT_ZOOM = 7
-const ROUTE_COLORS = ['#3b82f6', '#8b5cf6', '#ec4899', '#f97316', '#14b8a6', '#0ea5e9']
 
 // Pulsing live icon for live tracking
 const createLiveIcon = (nombre?: string) => {
@@ -212,8 +212,7 @@ interface MapaGlobalProps {
 }
 
 export default function MapaGlobal({ visitas, ubicacionesLive = [] }: MapaGlobalProps) {
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
+  const mounted = useMontado()
   if (!mounted) return <div className="w-full h-full bg-muted animate-pulse rounded-2xl" />
 
   // Jitter points that are in the exact same location so they don't overlap perfectly
@@ -410,12 +409,10 @@ export default function MapaGlobal({ visitas, ubicacionesLive = [] }: MapaGlobal
         })}
 
         {/* ─── ROUTE LINES & DISTANCE LABELS (outside cluster) ─── */}
-        {Object.keys(visitasPorComercial).map((comercialId, i) => {
+        {Object.keys(visitasPorComercial).map((comercialId) => {
           const rutas = visitasPorComercial[comercialId].sort(
             (a: any, b: any) => new Date(a.hora_checkin).getTime() - new Date(b.hora_checkin).getTime()
           )
-          const positions: [number, number][] = rutas.map((v: any) => [v.gps_lat, v.gps_lng])
-          const routeColor = ROUTE_COLORS[i % ROUTE_COLORS.length]
 
           return (
             <div key={`ruta-${comercialId}`}>

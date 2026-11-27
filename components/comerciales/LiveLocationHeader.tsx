@@ -5,6 +5,7 @@ import { MapPin, Loader2, Bell, Plane } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
 import { ThemeToggle } from '@/components/shared/ThemeToggle'
+import { LogoCTB } from "@/components/shared/LogoCTB"
 
 const fmtHora = new Intl.DateTimeFormat('es-EC', { timeZone: 'America/Guayaquil', hour: '2-digit', minute: '2-digit', hour12: false })
 const fmtFecha = new Intl.DateTimeFormat('es-EC', { timeZone: 'America/Guayaquil', weekday: 'long', day: 'numeric', month: 'long' })
@@ -38,6 +39,8 @@ export function LiveLocationHeader({ perfil, notificacionesCount = 0 }: { perfil
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
       )
     } else {
+      // navigator solo existe en el navegador: se consulta después de montar
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLocation({ city: 'GPS no disponible', ready: false, error: true })
     }
 
@@ -52,7 +55,7 @@ export function LiveLocationHeader({ perfil, notificacionesCount = 0 }: { perfil
       {/* Barra superior: marca y acciones */}
       <div className="flex items-center justify-between mb-4 px-1">
         <div className="flex items-center gap-2">
-          <img src="/logo.png" alt="CTB" className="h-8 w-8 object-contain" />
+          <LogoCTB alt="CTB" className="h-8 w-8 object-contain" tamano={40} />
           <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-muted-foreground">Comerciales</span>
         </div>
         <div className="flex items-center gap-1.5">

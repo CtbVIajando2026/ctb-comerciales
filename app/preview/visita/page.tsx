@@ -6,6 +6,7 @@ import { VisitaDetalleClient } from "@/app/(comerciales)/comerciales/visitas/[id
 export default function PreviewVisitaPage() {
   if (process.env.NODE_ENV === 'production') notFound()
 
+  // eslint-disable-next-line react-hooks/purity -- componente de servidor: se evalúa una vez por petición
   const inicio = new Date(Date.now() - 27 * 60_000).toISOString()
   const visita = { id: 'demo', es_actividad: false, hora_checkin: inicio, agencia: { nombre: 'Kaia Travel' } }
   const actividad = { id: 'demo-act', es_actividad: true, titulo_actividad: 'Cotizaciones', hora_checkin: inicio }

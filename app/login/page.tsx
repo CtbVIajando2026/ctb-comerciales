@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Plane } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
+import { LogoCTB } from "@/components/shared/LogoCTB"
 
 export default function LoginPage() {
   const [error, setError] = useState<string | null>(null)
@@ -80,7 +81,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm animate-in fade-in slide-in-from-bottom-2 duration-500">
         {/* Marca */}
         <div className="flex flex-col items-center text-center mb-8">
-          <img src="/logo.png" alt="CTB Mayorista de Turismo" className="h-24 w-24 object-contain" />
+          <LogoCTB alt="CTB Mayorista de Turismo" className="h-24 w-24 object-contain" tamano={96} prioridad />
           <h1 className="font-heading text-2xl font-semibold mt-3">Módulo Comercial</h1>
           <p className="text-sm text-muted-foreground mt-1">Visitas, agencias y metas del equipo CTB</p>
         </div>

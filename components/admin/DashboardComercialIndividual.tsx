@@ -2,8 +2,7 @@
 
 import { etiquetaEstado, claseEstado } from '@/lib/estadoVisita'
 import { useState, useMemo } from 'react'
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, Cell } from 'recharts'
-import { ArrowLeft, MapPin, Target, CalendarDays, Search, Filter, ShieldAlert, Building2, Briefcase, FileText, Printer, Download, Clock, Map, List, AlertTriangle, Activity, ChevronLeft, ChevronRight } from 'lucide-react'
+import { CalendarDays, Search, ShieldAlert, Building2, Briefcase, Printer, Download, Clock, Map, AlertTriangle, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { format, isSameDay, isSameWeek, isSameMonth, parseISO, subDays, subWeeks, subMonths, startOfWeek, endOfWeek } from 'date-fns'
 import { es } from 'date-fns/locale'
@@ -12,7 +11,6 @@ import { exportToExcel, buildExcelRow } from '@/lib/exportExcel'
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
-const COLORS = ['var(--chart-1)', 'var(--chart-3)', 'var(--chart-2)', 'var(--chart-5)', 'var(--chart-4)', '#3d8fa8']
 const ITEMS_PER_PAGE = 10
 
 type Periodo = 'hoy' | 'semana' | 'mes'
@@ -70,7 +68,6 @@ export function DashboardComercialIndividual({ usuario, visitas }: DashboardCome
     })
   }, [visitas, periodo, refDate])
 
-  const completadas = visitasPeriodo.filter(v => v.estado === 'completada').length
   const visitasRealesCompletadas = visitasPeriodo.filter(v => v.estado === 'completada' && !v.es_actividad).length
   const actividadesCompletadas = visitasPeriodo.filter(v => v.estado === 'completada' && !!v.es_actividad).length
   

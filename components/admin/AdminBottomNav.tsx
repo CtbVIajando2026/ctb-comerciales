@@ -4,8 +4,8 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { LayoutDashboard, Users, LogOut, Map as MapIcon, Activity, Trophy, Database } from "lucide-react"
 import { createClient } from '@/lib/supabase/client'
-import { useState, useEffect } from 'react'
 import { cn } from "@/lib/utils"
+import { useMontado } from "@/hooks/useMontado"
 
 const tabs = [
   { href: '/admin', icon: LayoutDashboard, label: 'Inicio', exact: true },
@@ -22,11 +22,7 @@ export function AdminBottomNav() {
   const pathname = usePathname()
   const router = useRouter()
   const supabase = createClient()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useMontado()
 
   const handleLogout = async () => {
     await supabase.auth.signOut()

@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, Edit, MapPin, Building2, User, Phone, Mail, Calendar, Thermometer, Clock } from "lucide-react"
+import { ArrowLeft, Edit, MapPin, Building2, User, Phone, Mail, Calendar, Clock } from "lucide-react"
 import Link from "next/link"
 import { AgenciaEditModal } from "./AgenciaEditModal"
 import { TemperaturaBadge } from "./TemperaturaBadge"
@@ -126,7 +126,7 @@ export function AgenciaDetalleClient({ dataInicial, backUrl = "/comerciales/agen
               <p className="text-xs text-muted-foreground text-center py-4 italic">No hay registros de visitas recientes.</p>
             ) : (
               <div className="space-y-4 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-border before:to-transparent">
-                {agencia.historial.map((h: any, index: number) => (
+                {agencia.historial.map((h: any) => (
                   <div key={h.id} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
                     <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-primary/10 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_0_4px_var(--background)]">
                       <Clock className="w-4 h-4 text-primary" />
@@ -152,6 +152,7 @@ export function AgenciaDetalleClient({ dataInicial, backUrl = "/comerciales/agen
       </main>
 
       <AgenciaEditModal 
+        key={isEditModalOpen ? "abierto" : "cerrado"}
         agencia={agencia}
         isOpen={isEditModalOpen}
         onClose={() => setIsEditModalOpen(false)}

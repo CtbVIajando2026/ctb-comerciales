@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { ExportarExcelButton } from "./ExportarExcelButton"
-import { Building2, Clock, MapPin, User, Search, Filter, ShieldAlert, Timer, Trash2, Gift } from "lucide-react"
+import { Building2, MapPin, User, Search, Filter, ShieldAlert, Timer, Trash2, Gift } from "lucide-react"
 import { differenceInMinutes } from 'date-fns'
 import { eliminarVisitaAdmin } from "@/app/(admin)/adminActions"
 import { useRouter } from "next/navigation"

@@ -2,16 +2,11 @@
 
 import { useTheme } from "next-themes"
 import { Sun, Moon } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useMontado } from "@/hooks/useMontado"
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  // Evitar desajuste de hidratación: el tema solo se conoce en el cliente
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useMontado()
 
   if (!mounted) {
     return <div className={`size-10 ${className || ''}`} aria-hidden />

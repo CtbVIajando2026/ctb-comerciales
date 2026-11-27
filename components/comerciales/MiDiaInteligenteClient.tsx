@@ -1,7 +1,7 @@
 "use client"
 
-import { useState, useMemo, useEffect } from "react"
-import { Building2, Briefcase, Search, Calendar, ChevronLeft, ChevronRight, Clock, RefreshCcw, Map, List, Download, AlertTriangle } from "lucide-react"
+import { useState, useMemo, useEffect, useRef } from "react"
+import { Building2, Briefcase, Search, Calendar, ChevronLeft, ChevronRight, Clock, RefreshCcw, Map, Download, AlertTriangle } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { TimeDistributionChart } from "./TimeDistributionChart"
 import { Button } from "@/components/ui/button"
@@ -80,7 +80,8 @@ export function MiDiaInteligenteClient({ visitas: visitasIniciales }: MiDiaIntel
   const [fechaFin, setFechaFin] = useState(hoyIso)
   
   const [cargando, setCargando] = useState(false)
-  const [isInitialMount, setIsInitialMount] = useState(true)
+  // El primer render ya trae los datos del servidor: no volver a consultarlos
+  const esPrimerRender = useRef(true)
 
   const [busqueda, setBusqueda] = useState("")
   const [pagina, setPagina] = useState(1)
@@ -88,8 +89,8 @@ export function MiDiaInteligenteClient({ visitas: visitasIniciales }: MiDiaIntel
 
   // Efecto para buscar en BD cuando cambian las Fechas Maestras
   useEffect(() => {
-    if (isInitialMount) {
-      setIsInitialMount(false)
+    if (esPrimerRender.current) {
+      esPrimerRender.current = false
       return
     }
 
@@ -135,7 +136,7 @@ export function MiDiaInteligenteClient({ visitas: visitasIniciales }: MiDiaIntel
           .order('hora_checkin', { ascending: false })
 
         if (nuevasVisitas) {
-          const mapeadas = nuevasVisitas.map((v, idx) => {
+          const mapeadas = nuevasVisitas.map((v) => {
             // Sin GPS real se deja vacío: el mapa solo muestra ubicaciones registradas
             const finalLat = v.gps_lat
             const finalLng = v.gps_lng
@@ -249,7 +250,6 @@ export function MiDiaInteligenteClient({ visitas: visitasIniciales }: MiDiaIntel
     setMesSeleccionado(monthStr)
     if (!monthStr) return
     const [year, month] = monthStr.split('-')
-    const start = new Date(parseInt(year), parseInt(month) - 1, 1)
     const end = new Date(parseInt(year), parseInt(month), 0)
     
     // Necesitamos asegurarnos de que la conversión a ISO no mueva el día por la zona horaria,

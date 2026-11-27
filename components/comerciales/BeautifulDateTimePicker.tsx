@@ -44,7 +44,7 @@ export function BeautifulDateTimePicker({ value, onChange }: BeautifulDateTimePi
     } else {
       onChange("") // Inválido si falta algo
     }
-  }, [day, month, year, hour, minute])
+  }, [day, month, year, hour, minute, onChange])
 
   return (
     <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm">

@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
-import { Building2, Search, ExternalLink } from 'lucide-react'
+import { Building2, ExternalLink } from 'lucide-react'
 import Link from 'next/link'
 import { DeleteAgenciaBtn } from '@/components/admin/DeleteAgenciaBtn'
 

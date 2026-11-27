@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
@@ -25,33 +25,21 @@ interface Contacto {
 }
 
 export function AgenciaEditModal({ agencia, isOpen, onClose, onSuccess }: AgenciaEditModalProps) {
-  const [nombre, setNombre] = useState("")
-  const [direccion, setDireccion] = useState("")
-  const [ciudad, setCiudad] = useState("")
-  const [aniversario, setAniversario] = useState("")
-  const [contactos, setContactos] = useState<Contacto[]>([])
+  // El padre remonta el modal en cada apertura (key), así el formulario arranca
+  // siempre con los datos actuales de la agencia sin sincronizarlos en un efecto
+  const [nombre, setNombre] = useState(() => agencia?.nombre || "")
+  const [direccion, setDireccion] = useState(() => agencia?.direccion || "")
+  const [ciudad, setCiudad] = useState(() => agencia?.ciudad || "Quito")
+  const [aniversario, setAniversario] = useState(() => agencia?.fecha_aniversario ? agencia.fecha_aniversario.split('T')[0] : "")
+  const [contactos, setContactos] = useState<Contacto[]>(() => (agencia?.contactos || []).map((c: any) => ({
+    id: c.id,
+    nombre: c.nombre || "",
+    cargo: c.cargo || "",
+    fecha_cumpleanos: c.fecha_cumpleanos ? c.fecha_cumpleanos.split('T')[0] : "",
+    telefono: c.telefono || "",
+    email: c.email || ""
+  })))
   const [guardando, setGuardando] = useState(false)
-
-  // Initialize data when modal opens
-  useEffect(() => {
-    if (isOpen && agencia) {
-      setNombre(agencia.nombre || "")
-      setDireccion(agencia.direccion || "")
-      setCiudad(agencia.ciudad || "Quito")
-      setAniversario(agencia.fecha_aniversario ? agencia.fecha_aniversario.split('T')[0] : "")
-      
-      const inicialContactos = (agencia.contactos || []).map((c: any) => ({
-        id: c.id,
-        nombre: c.nombre || "",
-        cargo: c.cargo || "",
-        fecha_cumpleanos: c.fecha_cumpleanos ? c.fecha_cumpleanos.split('T')[0] : "",
-        telefono: c.telefono || "",
-        email: c.email || ""
-      }))
-      
-      setContactos(inicialContactos)
-    }
-  }, [isOpen, agencia])
 
   const handleAddContacto = () => {
     setContactos([...contactos, { id: 'temp-'+Date.now(), nombre: "", cargo: "", fecha_cumpleanos: "", telefono: "", email: "" }])

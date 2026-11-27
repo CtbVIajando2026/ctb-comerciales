@@ -3,6 +3,7 @@ import { redirect } from "next/navigation"
 import { ShieldAlert, BarChart2 } from "lucide-react"
 import { JustificacionFormClient } from "./JustificacionFormClient"
 import { MiDiaInteligenteClient } from "@/components/comerciales/MiDiaInteligenteClient"
+import { LogoCTB } from "@/components/shared/LogoCTB"
 
 export default async function MiDiaMetricsPage() {
   const supabase = await createClient()
@@ -75,7 +76,7 @@ export default async function MiDiaMetricsPage() {
           <h1 className="text-xl font-bold tracking-tight text-foreground flex items-center"><BarChart2 className="w-5 h-5 mr-2 text-primary" /> Mi Actividad</h1>
           <p className="text-sm text-muted-foreground">Panel de Control de Inteligencia</p>
         </div>
-        <img src="/logo.png" alt="CTB" className="h-16 w-auto object-contain drop-shadow-sm ml-4" />
+        <LogoCTB alt="CTB" className="h-16 w-auto object-contain drop-shadow-sm ml-4" tamano={64} />
       </header>
 
       {/* Motor de Inteligencia (Cliente) */}

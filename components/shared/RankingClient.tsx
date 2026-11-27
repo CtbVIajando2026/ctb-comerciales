@@ -1,9 +1,10 @@
 "use client"
 
 import { useMemo, useEffect, useState, useTransition } from 'react'
-import { Trophy, MapPin, Award, Briefcase, Filter, CalendarDays, Loader2, Flame, Star, Crown } from 'lucide-react'
+import { Trophy, MapPin, Award, Filter, CalendarDays, Loader2, Flame, Star, Crown } from 'lucide-react'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { obtenerRankingAgregado } from '@/app/(admin)/rankingActions'
+import { AvatarIniciales } from './AvatarIniciales'
 
 export function RankingClient({ datos }: { datos: any }) {
   const { comerciales } = datos
@@ -59,7 +60,6 @@ export function RankingClient({ datos }: { datos: any }) {
         puntos: 0,
         xp: 0,
         racha: 0,
-        avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(c.nombre_completo)}&background=random`
       }
     })
 
@@ -161,7 +161,7 @@ export function RankingClient({ datos }: { datos: any }) {
           <div className="flex flex-col items-center flex-1 max-w-[140px] group z-10">
             <div className="relative mb-5 text-center">
               <div className="relative inline-block">
-                <img src={top3[1].avatar} alt={top3[1].nombre || "Avatar"} className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover border-[3px] border-slate-300 shadow-[0_0_20px_rgba(148,163,184,0.4)] z-10 relative bg-background" />
+                <AvatarIniciales nombre={top3[1].nombre} className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover border-[3px] border-slate-300 shadow-[0_0_20px_rgba(148,163,184,0.4)] z-10 relative bg-background" />
                 <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-slate-400 to-slate-500 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg z-20 whitespace-nowrap border border-slate-300/50">2DO LUGAR</div>
               </div>
               <div className="absolute -right-5 -top-2 bg-slate-800 border border-slate-600 text-slate-100 text-[10px] px-2 py-1 rounded-lg font-bold shadow-xl z-30 flex items-center transform rotate-6">
@@ -192,7 +192,7 @@ export function RankingClient({ datos }: { datos: any }) {
                 <Trophy className="w-10 h-10 text-amber-400 drop-shadow-[0_0_15px_rgba(251,191,36,0.8)] fill-amber-400/20" />
               </div>
               <div className="relative inline-block">
-                <img src={top3[0].avatar} alt={top3[0].nombre || "Avatar"} className="w-20 h-20 md:w-28 md:h-28 rounded-full object-cover border-[4px] border-amber-400 shadow-[0_0_30px_rgba(251,191,36,0.6)] z-10 relative bg-background" />
+                <AvatarIniciales nombre={top3[0].nombre} className="w-20 h-20 md:w-28 md:h-28 rounded-full object-cover border-[4px] border-amber-400 shadow-[0_0_30px_rgba(251,191,36,0.6)] z-10 relative bg-background" />
                 <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 to-orange-500 text-amber-950 text-xs font-bold px-4 py-1 rounded-full shadow-xl z-20 whitespace-nowrap border border-amber-300">1ER LUGAR</div>
               </div>
               <div className="absolute -right-6 -top-2 bg-slate-900 border border-amber-500/50 text-amber-400 text-xs px-2 py-1.5 rounded-lg font-bold shadow-2xl z-30 flex items-center transform rotate-12">
@@ -220,7 +220,7 @@ export function RankingClient({ datos }: { datos: any }) {
           <div className="flex flex-col items-center flex-1 max-w-[140px] group z-10">
             <div className="relative mb-5 text-center">
               <div className="relative inline-block">
-                <img src={top3[2].avatar} alt={top3[2].nombre || "Avatar"} className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover border-[3px] border-orange-400 shadow-[0_0_20px_rgba(249,115,22,0.4)] z-10 relative bg-background" />
+                <AvatarIniciales nombre={top3[2].nombre} className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover border-[3px] border-orange-400 shadow-[0_0_20px_rgba(249,115,22,0.4)] z-10 relative bg-background" />
                 <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg z-20 whitespace-nowrap border border-orange-400/50">3ER LUGAR</div>
               </div>
               <div className="absolute -right-5 -top-2 bg-slate-800 border border-slate-600 text-slate-100 text-[10px] px-2 py-1 rounded-lg font-bold shadow-xl z-30 flex items-center transform rotate-6">
@@ -283,7 +283,7 @@ export function RankingClient({ datos }: { datos: any }) {
                   <div className={`w-10 font-heading font-semibold text-center text-xl md:text-2xl ${isTop3 ? 'text-primary' : 'text-muted-foreground/40 group-hover:text-foreground/80 transition-colors'}`}>#{i + 1}</div>
                   
                   <div className="relative">
-                    <img src={c.avatar} alt={c.nombre || "Avatar"} className={`w-14 h-14 md:w-16 md:h-16 rounded-full object-cover shadow-md border-2 ${isTop3 ? 'border-primary' : 'border-border'}`} />
+                    <AvatarIniciales nombre={c.nombre} className={`w-14 h-14 md:w-16 md:h-16 rounded-full object-cover shadow-md border-2 ${isTop3 ? 'border-primary' : 'border-border'}`} />
                     <div className="absolute -bottom-2 -right-2 bg-slate-900 border border-slate-700 text-slate-100 text-[10px] px-2 py-0.5 rounded-lg font-bold shadow-lg z-20 flex items-center">
                       <Star className="w-2.5 h-2.5 text-yellow-400 mr-1 fill-yellow-400" /> LVL {nivel}
                     </div>

@@ -63,6 +63,7 @@ export default async function DashboardPage() {
   const inicioJornada = new Date(`${ecDateStr}T09:00:00-05:00`)
   const finJornada = new Date(`${ecDateStr}T18:00:00-05:00`)
   // Date.now() es el instante real; ecDate (hora de pared de Ecuador) queda 5 h atrás en un servidor UTC
+  // eslint-disable-next-line react-hooks/purity -- componente de servidor: se evalúa una vez por petición
   const ahoraMs = Date.now()
   const esHoraLaboral = ahoraMs >= inicioJornada.getTime() && ahoraMs <= finJornada.getTime()
 

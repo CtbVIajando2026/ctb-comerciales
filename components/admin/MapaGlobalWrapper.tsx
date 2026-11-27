@@ -4,10 +4,10 @@ import { etiquetaEstado, claseEstado } from '@/lib/estadoVisita'
 import dynamic from 'next/dynamic'
 import { RefreshCcw, Filter, MapPin, AlertTriangle, Clock, CheckCircle2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo } from 'react'
 import { Search, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Input } from '@/components/ui/input'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select"
 
 const ITEMS_PER_PAGE = 10
 
@@ -42,12 +42,20 @@ export function MapaGlobalWrapper({
   ubicacionesLive?: any[]
 }) {
   const router = useRouter()
-  const [filtro, setFiltro] = useState<'todas' | 'completadas' | 'curso' | 'alerta'>('todas')
-  const [search, setSearch] = useState('')
+  const [filtro, guardarFiltro] = useState<'todas' | 'completadas' | 'curso' | 'alerta'>('todas')
+  const [search, guardarSearch] = useState('')
   const [page, setPage] = useState(1)
-  const [ciudadFiltro, setCiudadFiltro] = useState<string>('todas')
-  const [comercialFiltro, setComercialFiltro] = useState<string>('todos')
-  const [tipoActividadFiltro, setTipoActividadFiltro] = useState<'todas' | 'agencias' | 'internas'>('todas')
+  const [ciudadFiltro, guardarCiudad] = useState<string>('todas')
+  const [comercialFiltro, guardarComercial] = useState<string>('todos')
+  const [tipoActividadFiltro, guardarTipo] = useState<'todas' | 'agencias' | 'internas'>('todas')
+
+  // Cada cambio de filtro vuelve a la primera página (y cambiar de ciudad
+  // reinicia el comercial), en el mismo evento en lugar de en un efecto aparte
+  const setFiltro = (v: typeof filtro) => { guardarFiltro(v); setPage(1) }
+  const setSearch = (v: string) => { guardarSearch(v); setPage(1) }
+  const setCiudadFiltro = (v: string) => { guardarCiudad(v); guardarComercial('todos'); setPage(1) }
+  const setComercialFiltro = (v: string) => { guardarComercial(v); setPage(1) }
+  const setTipoActividadFiltro = (v: typeof tipoActividadFiltro) => { guardarTipo(v); setPage(1) }
 
   const ciudades = useMemo(() => {
     if (todosComerciales && todosComerciales.length > 0) {
@@ -125,14 +133,6 @@ export function MapaGlobalWrapper({
     const start = (page - 1) * ITEMS_PER_PAGE
     return visitasFiltradas.slice(start, start + ITEMS_PER_PAGE)
   }, [visitasFiltradas, page])
-
-  useEffect(() => {
-    setComercialFiltro('todos')
-  }, [ciudadFiltro])
-
-  useEffect(() => {
-    setPage(1)
-  }, [filtro, search, ciudadFiltro, comercialFiltro, tipoActividadFiltro])
 
   return (
     <div className="flex flex-col flex-1 bg-card rounded-3xl overflow-hidden relative">

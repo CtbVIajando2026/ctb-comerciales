@@ -45,7 +45,7 @@ export default function NuevaVisitaPage() {
       const coords = await geo.obtenerCoordenadasActuales()
       lat = coords.lat
       lng = coords.lng
-    } catch (e: any) {
+    } catch {
       toast.warning("GPS no disponible", { description: "Guardando visita sin ubicación precisa." })
       // NO ABORTAMOS, CONTINUAMOS SIN GPS
     }

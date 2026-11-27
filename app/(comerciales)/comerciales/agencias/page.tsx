@@ -2,6 +2,7 @@ import { obtenerAgenciasDirectorio } from "@/app/(comerciales)/actions_agencias"
 import { DirectorioClient } from "@/components/comerciales/DirectorioClient"
 import { Building2 } from "lucide-react"
 import { createClient } from "@/lib/supabase/server"
+import { LogoCTB } from "@/components/shared/LogoCTB"
 
 export default async function AgenciasPage() {
   const agencias = await obtenerAgenciasDirectorio()
@@ -26,7 +27,7 @@ export default async function AgenciasPage() {
           </h1>
           <p className="text-sm text-muted-foreground">Busca y gestiona tus agencias.</p>
         </div>
-        <img src="/logo.png" alt="CTB" className="h-16 w-auto object-contain drop-shadow-sm ml-4" />
+        <LogoCTB alt="CTB" className="h-16 w-auto object-contain drop-shadow-sm ml-4" tamano={64} />
       </header>
 
       <main className="p-4 pb-32">

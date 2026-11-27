@@ -17,12 +17,10 @@ export function AgenciaBuscador({ onSelect, onCrearNueva }: AgenciaBuscadorProps
   const [buscando, setBuscando] = useState(false)
   const [haBuscado, setHaBuscado] = useState(false)
 
+  const consultaValida = query.trim().length >= 2
+
   useEffect(() => {
-    if (query.trim().length < 2) {
-      setResultados([])
-      setHaBuscado(false)
-      return
-    }
+    if (query.trim().length < 2) return
 
     const timer = setTimeout(async () => {
       setBuscando(true)
@@ -64,7 +62,7 @@ export function AgenciaBuscador({ onSelect, onCrearNueva }: AgenciaBuscadorProps
       )}
 
       {/* Resultados */}
-      {haBuscado && resultados.length > 0 && (
+      {consultaValida && haBuscado && resultados.length > 0 && (
         <ul className="bg-card rounded-xl border border-border sombra-suave divide-y divide-border overflow-hidden animate-in fade-in duration-200">
           {resultados.map((agencia) => (
             <li key={agencia.id}>
@@ -94,7 +92,7 @@ export function AgenciaBuscador({ onSelect, onCrearNueva }: AgenciaBuscadorProps
         </ul>
       )}
 
-      {haBuscado && !buscando && resultados.length === 0 && (
+      {consultaValida && haBuscado && !buscando && resultados.length === 0 && (
         <div className="text-center px-6 py-8 rounded-xl border border-dashed border-border bg-card/50">
           <Building2 className="size-6 text-muted-foreground/60 mx-auto" />
           <p className="font-heading font-semibold mt-3">No encontramos &ldquo;{query.trim()}&rdquo;</p>

@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Building2, Briefcase } from "lucide-react"
 
 interface TimeDistributionChartProps {
   minutosAgencias: number
@@ -44,7 +43,6 @@ export function TimeDistributionChart({ minutosAgencias, minutosActividades, dia
 
   // Offset for Actividades so it starts exactly where Agencias ends
   // SVG circles start at 3 o'clock. We rotate it -90deg to start at 12 o'clock in the parent div.
-  const offsetActividades = circumference - strokeAgencias
 
   return (
     <div className="bg-card border border-border shadow-sm rounded-2xl p-5 flex flex-col items-center col-span-2 relative overflow-hidden">

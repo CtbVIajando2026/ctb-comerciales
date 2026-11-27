@@ -9,6 +9,7 @@ import { Home, Plus, Building2, BarChart2, Trophy, User } from "lucide-react"
 import Link from "next/link"
 import { ThemeToggle } from "@/components/shared/ThemeToggle"
 import { SalirButton } from "@/components/comerciales/SalirButton"
+import { LogoCTB } from "@/components/shared/LogoCTB"
 
 export default async function ComercialesLayout({
   children,
@@ -58,7 +59,7 @@ export default async function ComercialesLayout({
       {/* Sidebar - Oculto en móvil, visible en md+ */}
       <aside className="hidden md:flex flex-col w-64 bg-card border-r border-border">
         <div className="flex items-center gap-3 px-5 h-16 border-b border-border">
-          <img src="/logo.png" alt="CTB" className="h-9 w-9 object-contain" />
+          <LogoCTB alt="CTB" className="h-9 w-9 object-contain" tamano={40} />
           <div className="leading-tight min-w-0">
             <p className="font-heading text-[15px] font-semibold truncate">{perfil?.nombre_completo || 'Comercial'}</p>
             <p className="text-[11px] text-muted-foreground">Comercial CTB</p>

@@ -18,6 +18,7 @@ export default async function PreviewComercialPage({ searchParams }: { searchPar
   if (process.env.NODE_ENV === 'production') notFound()
   const { activa } = await searchParams
 
+  // eslint-disable-next-line react-hooks/purity -- componente de servidor: se evalúa una vez por petición
   const hace = (min: number) => new Date(Date.now() - min * 60_000).toISOString()
   const visitaActiva = activa === '1'
     ? { id: 'demo-activa', agencia: { nombre: 'Kaia Travel' }, es_actividad: false, hora_checkin: hace(23), alerta_fraude_checkin: false }

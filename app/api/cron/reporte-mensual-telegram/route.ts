@@ -167,11 +167,9 @@ export async function GET(req: NextRequest) {
       const comerciales = ciudades.get(ciudad)!
       
       let visitasCiudad = 0
-      let alertasCiudad = 0
       
       for (const c of comerciales.values()) {
         visitasCiudad += c.visitas
-        alertasCiudad += c.alertas
       }
       
       lineas.push(`🏙️ *${ciudad.toUpperCase()}* — _${visitasCiudad} visitas_`)

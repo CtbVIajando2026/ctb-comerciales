@@ -1,10 +1,13 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Filter, Download, FileSpreadsheet, Calendar, Users, MapPin, Loader2 } from "lucide-react"
+import { Filter, Download, FileSpreadsheet, Calendar, Users, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { obtenerDatosParaFiltrosReportes, generarDataReporte } from "@/app/(admin)/adminActions"
 import { buildExcelRow, exportToExcel } from "@/lib/exportExcel"
+
+/** Fecha de hoy en Ecuador (YYYY-MM-DD); igual en servidor y navegador */
+const hoyEcuador = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
 
 export function ReportesInteligentesClient() {
   const [periodo, setPeriodo] = useState("rango_fechas")
@@ -14,8 +17,8 @@ export function ReportesInteligentesClient() {
   const [asesoresOpciones, setAsesoresOpciones] = useState<any[]>([])
   
   // Estado de los filtros
-  const [fechaInicio, setFechaInicio] = useState("")
-  const [fechaFin, setFechaFin] = useState("")
+  const [fechaInicio, setFechaInicio] = useState(hoyEcuador)
+  const [fechaFin, setFechaFin] = useState(hoyEcuador)
   const [sede, setSede] = useState("TODAS LAS SEDES")
   const [asesorId, setAsesorId] = useState("TODOS")
 
@@ -23,13 +26,6 @@ export function ReportesInteligentesClient() {
   const [isCargandoFiltros, setIsCargandoFiltros] = useState(true)
 
   useEffect(() => {
-    // Inicializar fechas con hoy (Ecuador/Local)
-    const hoy = new Date()
-    const formatter = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' })
-    const hoyStr = formatter.format(hoy)
-    setFechaInicio(hoyStr)
-    setFechaFin(hoyStr)
-
     // Cargar listas
     obtenerDatosParaFiltrosReportes().then((data) => {
       setSedesOpciones(data.sedes)

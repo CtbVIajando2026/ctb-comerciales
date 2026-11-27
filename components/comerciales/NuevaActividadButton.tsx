@@ -35,7 +35,7 @@ export function NuevaActividadButton() {
       const coords = await geo.obtenerCoordenadasActuales()
       lat = coords.lat
       lng = coords.lng
-    } catch (e: any) {
+    } catch {
       if (tituloFinal === "Transporte / Movilización") {
         toast.error("GPS Obligatorio", { description: "Debes encender tu GPS para iniciar un trayecto de Transporte." })
         setIniciando(false)
@@ -53,7 +53,7 @@ export function NuevaActividadButton() {
       setTipoActividad("")
       setSolicitante("")
       router.push(`/comerciales/visitas/${nuevaActividad.id}`)
-    } catch (error) {
+    } catch {
       toast.error("Error", { description: "No se pudo iniciar la actividad. Si tienes una visita o actividad en curso, finalízala primero." })
     } finally {
       setIniciando(false)

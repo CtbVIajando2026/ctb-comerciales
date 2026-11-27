@@ -3,7 +3,7 @@
 import { etiquetaEstado, claseEstado } from '@/lib/estadoVisita'
 import { useState, useMemo } from 'react'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend, AreaChart, Area } from 'recharts'
-import { TrendingUp, Map, Award, Users, Filter, Calendar as CalendarIcon, Clock, Search, Briefcase, Download, Printer, ChevronLeft, ChevronRight } from 'lucide-react'
+import { TrendingUp, Map, Award, Filter, Calendar as CalendarIcon, Clock, Search, Briefcase, Download, Printer, ChevronLeft, ChevronRight } from 'lucide-react'
 import { toast } from "sonner"
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -56,10 +56,6 @@ export function DashboardInteractivo({ data }: { data: any }) {
   }, [visitasRaw, timeFilter, specificDate])
 
   // ---------------- DATOS GLOBALES ----------------
-  // Las visitas cerradas por el sistema no cuentan en métricas (ni en el total ni en la conversión)
-  const totalVisitas = visitas.filter((v: any) => v.estado !== 'cerrada_sistema').length
-  const completadas = visitas.filter((v: any) => v.estado === 'completada').length
-  const conversionRate = totalVisitas > 0 ? Math.round((completadas / totalVisitas) * 100) : 0
 
   const visitasPorCiudadGlobal = useMemo(() => {
     const map: Record<string, number> = {}
