@@ -13,21 +13,24 @@ interface AgenciaBuscadorProps {
 /** Paso 1 de la visita: buscar la agencia (o registrarla si no existe). */
 export function AgenciaBuscador({ onSelect, onCrearNueva }: AgenciaBuscadorProps) {
   const [query, setQuery] = useState("")
-  const [resultados, setResultados] = useState<any[]>([])
+  // Cada respuesta queda asociada al texto exacto que se buscó: solo se muestra si
+  // coincide con lo escrito ahora (evita ver o elegir resultados de una búsqueda vieja)
+  const [respuesta, setRespuesta] = useState<{ consulta: string, items: any[] } | null>(null)
   const [buscando, setBuscando] = useState(false)
-  const [haBuscado, setHaBuscado] = useState(false)
 
-  const consultaValida = query.trim().length >= 2
+  const consulta = query.trim()
+  const consultaValida = consulta.length >= 2
+  const haBuscado = consultaValida && respuesta?.consulta === consulta
+  const resultados = haBuscado ? respuesta!.items : []
 
   useEffect(() => {
-    if (query.trim().length < 2) return
+    if (consulta.length < 2) return
 
     const timer = setTimeout(async () => {
       setBuscando(true)
       try {
-        const res = await buscarAgencias(query.trim())
-        setResultados(res)
-        setHaBuscado(true)
+        const res = await buscarAgencias(consulta)
+        setRespuesta({ consulta, items: res })
       } catch (error) {
         console.error(error)
       } finally {
@@ -36,7 +39,7 @@ export function AgenciaBuscador({ onSelect, onCrearNueva }: AgenciaBuscadorProps
     }, 300)
 
     return () => clearTimeout(timer)
-  }, [query])
+  }, [consulta])
 
   return (
     <div className="space-y-4">
@@ -62,7 +65,7 @@ export function AgenciaBuscador({ onSelect, onCrearNueva }: AgenciaBuscadorProps
       )}
 
       {/* Resultados */}
-      {consultaValida && haBuscado && resultados.length > 0 && (
+      {haBuscado && resultados.length > 0 && (
         <ul className="bg-card rounded-xl border border-border sombra-suave divide-y divide-border overflow-hidden animate-in fade-in duration-200">
           {resultados.map((agencia) => (
             <li key={agencia.id}>
@@ -92,7 +95,7 @@ export function AgenciaBuscador({ onSelect, onCrearNueva }: AgenciaBuscadorProps
         </ul>
       )}
 
-      {consultaValida && haBuscado && !buscando && resultados.length === 0 && (
+      {haBuscado && !buscando && resultados.length === 0 && (
         <div className="text-center px-6 py-8 rounded-xl border border-dashed border-border bg-card/50">
           <Building2 className="size-6 text-muted-foreground/60 mx-auto" />
           <p className="font-heading font-semibold mt-3">No encontramos &ldquo;{query.trim()}&rdquo;</p>
