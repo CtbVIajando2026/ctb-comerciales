@@ -55,7 +55,7 @@ export default async function MetricasComercialPage(
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <div>
-          <h1 className="text-2xl font-black tracking-tight flex items-center">
+          <h1 className="text-2xl font-heading font-semibold tracking-tight flex items-center">
             {usuario.nombre_completo}
             <span className="ml-3 text-xs font-bold bg-primary/10 text-primary px-2 py-1 rounded-full uppercase tracking-wider">
               {usuario.ciudad_zona || 'Global'}

@@ -82,7 +82,7 @@ export function AlertasClient({ alertasIniciales }: { alertasIniciales: any[] })
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="text-[10px] text-muted-foreground uppercase font-black bg-muted/30 border-b border-border">
+            <thead className="text-[10px] text-muted-foreground uppercase font-bold bg-muted/30 border-b border-border">
               <tr>
                 <th className="px-4 py-3">Fecha / Hora</th>
                 <th className="px-4 py-3">Comercial</th>

@@ -18,7 +18,7 @@ export default async function AgenciasPage() {
     <div className="space-y-6 pb-20">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black tracking-tight flex items-center">
+          <h1 className="text-3xl font-heading font-semibold tracking-tight flex items-center">
             <Building2 className="w-8 h-8 mr-3 text-primary" />
             Agencias Globales
           </h1>
@@ -36,7 +36,7 @@ export default async function AgenciasPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="text-xs text-muted-foreground bg-muted/50 uppercase font-black border-b border-border">
+              <thead className="text-xs text-muted-foreground bg-muted/50 uppercase font-bold border-b border-border">
                 <tr>
                   <th className="px-4 py-4">Agencia</th>
                   <th className="px-4 py-4">Ciudad / Zona</th>

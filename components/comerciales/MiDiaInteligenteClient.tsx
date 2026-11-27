@@ -497,7 +497,7 @@ export function MiDiaInteligenteClient({ visitas: visitasIniciales }: MiDiaIntel
           <div className="bg-card p-4 rounded-2xl border border-border shadow-sm flex flex-col justify-between">
             <div className="flex items-center justify-between mb-2">
               <Building2 className="w-5 h-5 text-primary" />
-              <span className="text-3xl font-black text-foreground">{agencias.length}</span>
+              <span className="text-3xl font-heading font-semibold text-foreground">{agencias.length}</span>
             </div>
             <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Visitas a Agencias</p>
           </div>
@@ -505,7 +505,7 @@ export function MiDiaInteligenteClient({ visitas: visitasIniciales }: MiDiaIntel
           <div className="bg-card p-4 rounded-2xl border border-border shadow-sm flex flex-col justify-between">
             <div className="flex items-center justify-between mb-2">
               <Briefcase className="w-5 h-5 text-warning" />
-              <span className="text-3xl font-black text-foreground">{actividades.length}</span>
+              <span className="text-3xl font-heading font-semibold text-foreground">{actividades.length}</span>
             </div>
             <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Actividades Internas</p>
           </div>
@@ -513,7 +513,7 @@ export function MiDiaInteligenteClient({ visitas: visitasIniciales }: MiDiaIntel
           <div className={`p-4 rounded-2xl border shadow-sm flex flex-col justify-between col-span-2 md:col-span-1 ${totalHorasMuertas > 0 ? 'bg-destructive/10 border-destructive/30' : 'bg-success/10 border-success/30'}`}>
             <div className="flex items-center justify-between mb-2">
               <Clock className={`w-5 h-5 ${totalHorasMuertas > 0 ? 'text-destructive' : 'text-success'}`} />
-              <span className={`text-3xl font-black ${totalHorasMuertas > 0 ? 'text-destructive' : 'text-success'}`}>{formatMinutos(totalHorasMuertas)}</span>
+              <span className={`text-3xl font-heading font-semibold ${totalHorasMuertas > 0 ? 'text-destructive' : 'text-success'}`}>{formatMinutos(totalHorasMuertas)}</span>
             </div>
             <p className={`text-xs font-bold uppercase tracking-wider ${totalHorasMuertas > 0 ? 'text-destructive' : 'text-success'}`}>Horas Muertas / Inactividad</p>
           </div>
@@ -625,28 +625,28 @@ export function MiDiaInteligenteClient({ visitas: visitasIniciales }: MiDiaIntel
               <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Total Agencias</p>
               <div className="flex items-center">
                 <Building2 className="w-4 h-4 text-primary mr-2" />
-                <span className="text-xl font-black">{agencias.length}</span>
+                <span className="text-xl font-bold">{agencias.length}</span>
               </div>
             </div>
             <div>
               <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Tiempo Agencias</p>
               <div className="flex items-center">
                 <Clock className="w-4 h-4 text-primary mr-2" />
-                <span className="text-xl font-black">{formatMinutos(minutosAgencias)}</span>
+                <span className="text-xl font-bold">{formatMinutos(minutosAgencias)}</span>
               </div>
             </div>
             <div>
               <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Total Internas</p>
               <div className="flex items-center">
                 <Briefcase className="w-4 h-4 text-warning mr-2" />
-                <span className="text-xl font-black">{actividades.length}</span>
+                <span className="text-xl font-bold">{actividades.length}</span>
               </div>
             </div>
             <div>
               <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Tiempo Internas</p>
               <div className="flex items-center">
                 <Clock className="w-4 h-4 text-warning mr-2" />
-                <span className="text-xl font-black">{formatMinutos(minutosActividades)}</span>
+                <span className="text-xl font-bold">{formatMinutos(minutosActividades)}</span>
               </div>
             </div>
           </div>
@@ -711,7 +711,7 @@ export function MiDiaInteligenteClient({ visitas: visitasIniciales }: MiDiaIntel
                               <AlertTriangle className="w-3 h-3 mr-1" /> Novedad: Larga
                             </span>
                           )}
-                          <span className={`text-xs font-black px-2 py-1 rounded-md ${colorClass} ${mins > 60 ? 'shadow-sm' : ''}`}>
+                          <span className={`text-xs font-bold px-2 py-1 rounded-md ${colorClass} ${mins > 60 ? 'shadow-sm' : ''}`}>
                             {etiquetaTiempo}
                           </span>
                         </>

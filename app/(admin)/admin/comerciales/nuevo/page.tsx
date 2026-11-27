@@ -47,7 +47,7 @@ export default function NuevoComercialPage() {
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <div>
-          <h1 className="text-2xl font-black tracking-tight">Crear Nuevo Comercial</h1>
+          <h1 className="text-2xl font-heading font-semibold tracking-tight">Crear Nuevo Comercial</h1>
           <p className="text-muted-foreground text-sm">Configura la cuenta y las metas iniciales del vendedor.</p>
         </div>
       </div>

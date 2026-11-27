@@ -74,15 +74,15 @@ export function DirectorioComercialesClient({ initialData, isComercialView = fal
       <div className="grid grid-cols-3 gap-3">
         <div className="bg-card border border-border p-3 rounded-2xl shadow-sm text-center">
           <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Total Usuarios</p>
-          <div className="text-2xl font-black">{totalUsuarios}</div>
+          <div className="text-2xl font-heading font-semibold">{totalUsuarios}</div>
         </div>
         <div className="bg-card border border-border p-3 rounded-2xl shadow-sm text-center">
           <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider text-success">Activos</p>
-          <div className="text-2xl font-black text-success">{totalActivos}</div>
+          <div className="text-2xl font-heading font-semibold text-success">{totalActivos}</div>
         </div>
         <div className="bg-card border border-border p-3 rounded-2xl shadow-sm text-center">
           <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider text-primary">Comerciales</p>
-          <div className="text-2xl font-black text-primary">{totalComerciales}</div>
+          <div className="text-2xl font-heading font-semibold text-primary">{totalComerciales}</div>
         </div>
       </div>
 
@@ -141,7 +141,7 @@ export function DirectorioComercialesClient({ initialData, isComercialView = fal
       {/* Top 4 Inteligente */}
       {filteredData.length > 0 && (filteredData[0].visitas_mes || 0) > 0 && (
         <div className="mb-8">
-          <h2 className="text-sm font-black uppercase tracking-widest text-muted-foreground mb-4 flex items-center">
+          <h2 className="text-sm font-bold uppercase tracking-widest text-muted-foreground mb-4 flex items-center">
             <Trophy className="w-4 h-4 mr-2 text-amber-500" /> Líderes {searchTerm ? 'de la Búsqueda' : 'del Equipo'}
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
@@ -181,10 +181,10 @@ export function DirectorioComercialesClient({ initialData, isComercialView = fal
                   
                   <div className="flex items-start justify-between z-10">
                     <div className="flex flex-col">
-                      <div className={`text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full inline-block w-max mb-2 shadow-sm ${style.badgeBg}`}>
+                      <div className={`text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full inline-block w-max mb-2 shadow-sm ${style.badgeBg}`}>
                         {style.badgeLabel}
                       </div>
-                      <h3 className="font-black text-sm md:text-base leading-tight line-clamp-2">{leader.nombre_completo}</h3>
+                      <h3 className="font-bold text-sm md:text-base leading-tight line-clamp-2">{leader.nombre_completo}</h3>
                       <p className={`${style.text} text-[10px] md:text-xs font-medium flex items-center mt-1 truncate max-w-full`}>
                         <MapPin className="w-3 h-3 mr-1 shrink-0" /> <span className="truncate">{leader.ciudad_zona || 'Global'}</span>
                       </p>
@@ -193,13 +193,13 @@ export function DirectorioComercialesClient({ initialData, isComercialView = fal
 
                   <div className="z-10 flex items-end justify-between mt-auto">
                     <div className="flex -space-x-2 mr-2">
-                       <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center font-black text-lg md:text-xl border-2 border-white/40 shadow-inner">
+                       <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center font-bold text-lg md:text-xl border-2 border-white/40 shadow-inner">
                         {leader.nombre_completo?.charAt(0) || 'U'}
                       </div>
                     </div>
                     <div className="text-right">
                       <p className={`${style.text} text-[9px] uppercase tracking-widest font-bold mb-[-2px]`}>Visitas</p>
-                      <p className="font-black text-3xl md:text-4xl leading-none">{leader.visitas_mes}</p>
+                      <p className="font-heading font-semibold text-3xl md:text-4xl leading-none">{leader.visitas_mes}</p>
                     </div>
                   </div>
                 </div>
@@ -224,7 +224,7 @@ export function DirectorioComercialesClient({ initialData, isComercialView = fal
               <div key={user.id} className="bg-card border border-border rounded-3xl p-5 shadow-sm hover:shadow-md transition-all relative overflow-hidden group flex flex-col h-full">
                 {/* Ranking Badge if top 3 */}
                 {index < 3 && user.visitas_mes > 0 && (
-                  <div className={`absolute top-0 right-6 px-3 py-1 rounded-b-lg font-black text-xs text-white shadow-md z-10 flex items-center justify-center ${index === 0 ? 'bg-amber-500' : index === 1 ? 'bg-slate-400' : 'bg-orange-700'}`}>
+                  <div className={`absolute top-0 right-6 px-3 py-1 rounded-b-lg font-bold text-xs text-white shadow-md z-10 flex items-center justify-center ${index === 0 ? 'bg-amber-500' : index === 1 ? 'bg-slate-400' : 'bg-orange-700'}`}>
                     #{index + 1}
                   </div>
                 )}
@@ -233,12 +233,12 @@ export function DirectorioComercialesClient({ initialData, isComercialView = fal
                 
                 <div className="flex justify-between items-start mt-2">
                   <div className="flex items-center space-x-3">
-                    <div className={`w-12 h-12 rounded-full flex items-center justify-center font-black text-xl shadow-inner ${isAdmin ? 'bg-primary/10 text-primary border border-primary/20' : 'bg-secondary/20 text-secondary-foreground border border-secondary/30'}`}>
+                    <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl shadow-inner ${isAdmin ? 'bg-primary/10 text-primary border border-primary/20' : 'bg-secondary/20 text-secondary-foreground border border-secondary/30'}`}>
                       {user.nombre_completo?.charAt(0) || 'U'}
                     </div>
                     <div>
                       <h3 className="font-bold text-foreground leading-tight line-clamp-1">{user.nombre_completo}</h3>
-                      <span className={`inline-block mt-1 px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-widest ${isAdmin ? 'bg-primary/10 text-primary' : 'bg-secondary/50 text-secondary-foreground'}`}>
+                      <span className={`inline-block mt-1 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-widest ${isAdmin ? 'bg-primary/10 text-primary' : 'bg-secondary/50 text-secondary-foreground'}`}>
                         {user.rol}
                       </span>
                     </div>
@@ -270,12 +270,12 @@ export function DirectorioComercialesClient({ initialData, isComercialView = fal
                     <div className="bg-muted/30 rounded-2xl p-3 border border-border/50 grid grid-cols-2 gap-2 mb-4">
                       <div className={user.meta_diaria > 0 ? "" : "col-span-2 text-center"}>
                         <p className={`text-[9px] font-bold text-muted-foreground uppercase tracking-wider mb-0.5 flex items-center ${user.meta_diaria > 0 ? '' : 'justify-center'}`}><CalendarDays className="w-3 h-3 mr-1"/> {timeFilter === 'hoy' ? 'Visitas Hoy' : timeFilter === 'semana' ? 'Visitas Sem.' : timeFilter.length === 7 ? 'Visitas Mes' : timeFilter.length === 4 ? 'Visitas Año' : 'Visitas'}</p>
-                        <p className="font-black text-lg leading-none">{user.visitas_mes}</p>
+                        <p className="font-bold text-lg leading-none">{user.visitas_mes}</p>
                       </div>
                       {user.meta_diaria > 0 && (
                         <div className="text-right">
                           <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider mb-0.5 flex items-center justify-end"><Target className="w-3 h-3 mr-1"/> Meta Diaria</p>
-                          <p className="font-black text-lg leading-none">{user.meta_diaria}</p>
+                          <p className="font-bold text-lg leading-none">{user.meta_diaria}</p>
                         </div>
                       )}
                     </div>

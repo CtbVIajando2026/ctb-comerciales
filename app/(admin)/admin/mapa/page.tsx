@@ -16,7 +16,7 @@ export default async function MapaPage({ searchParams }: { searchParams: Promise
   return (
     <div className="flex flex-col min-h-screen pb-20 p-4 md:p-8 bg-muted/30">
       <div className="mb-4">
-        <h1 className="text-2xl font-black tracking-tight text-foreground">Radar GPS (En Vivo)</h1>
+        <h1 className="text-2xl font-heading font-semibold tracking-tight text-foreground">Radar GPS (En Vivo)</h1>
         <p className="text-sm text-muted-foreground mt-1">Monitoreo de visitas en tiempo real</p>
       </div>
       

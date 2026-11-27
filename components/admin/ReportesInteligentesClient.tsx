@@ -120,7 +120,7 @@ export function ReportesInteligentesClient() {
         <div className="absolute top-0 right-0 w-32 h-32 bg-green-500/5 rounded-bl-full -z-0" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-start gap-4">
           <div className="flex-1">
-            <h1 className="text-2xl md:text-3xl font-black tracking-tight flex items-center gap-2">
+            <h1 className="text-2xl md:text-3xl font-heading font-semibold tracking-tight flex items-center gap-2">
               Reportes Inteligentes (Excel)
             </h1>
             <p className="text-sm text-muted-foreground mt-3 leading-relaxed max-w-3xl">

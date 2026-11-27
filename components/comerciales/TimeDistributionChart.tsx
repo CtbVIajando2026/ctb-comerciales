@@ -104,7 +104,7 @@ export function TimeDistributionChart({ minutosAgencias, minutosActividades, dia
 
         {/* Center Text */}
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-          <span className="text-3xl font-black text-foreground">
+          <span className="text-3xl font-heading font-semibold text-foreground">
             {totalMinutos > 0 ? formatearTiempo(totalMinutos) : '0m'}
           </span>
           <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mt-1">

@@ -12,7 +12,7 @@ import { exportToExcel, buildExcelRow } from '@/lib/exportExcel'
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
-const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4']
+const COLORS = ['var(--chart-1)', 'var(--chart-3)', 'var(--chart-2)', 'var(--chart-5)', 'var(--chart-4)', '#3d8fa8']
 const ITEMS_PER_PAGE = 10
 
 type Periodo = 'hoy' | 'semana' | 'mes'
@@ -223,21 +223,21 @@ export function DashboardComercialIndividual({ usuario, visitas }: DashboardCome
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 print:grid-cols-4">
         <div className="bg-card border border-border p-4 rounded-2xl shadow-sm text-center flex flex-col justify-center">
           <p className="text-[10px] font-bold text-muted-foreground mb-1 uppercase tracking-wider text-primary">Visitas</p>
-          <div className="text-3xl font-black text-primary">
+          <div className="text-3xl font-heading font-semibold text-primary">
             {visitasRealesCompletadas} <span className="text-xl text-primary/50">/ {metaPeriodo}</span>
           </div>
         </div>
         <div className="bg-card border border-border p-4 rounded-2xl shadow-sm text-center flex flex-col justify-center">
           <p className="text-[10px] font-bold text-muted-foreground mb-1 uppercase tracking-wider text-warning">Actividades</p>
-          <div className="text-3xl font-black text-warning-foreground">{actividadesCompletadas}</div>
+          <div className="text-3xl font-heading font-semibold text-warning-foreground">{actividadesCompletadas}</div>
         </div>
         <div className="bg-card border border-border p-4 rounded-2xl shadow-sm text-center flex flex-col justify-center">
           <p className={`text-[10px] font-bold mb-1 uppercase tracking-wider ${estadoRutaColor}`}>{estadoRutaText}</p>
-          <div className={`text-3xl font-black ${estadoRutaColor}`}>{enRuta}</div>
+          <div className={`text-3xl font-heading font-semibold ${estadoRutaColor}`}>{enRuta}</div>
         </div>
         <div className="bg-card border border-border p-4 rounded-2xl shadow-sm text-center flex flex-col justify-center">
           <p className="text-[10px] font-bold text-muted-foreground mb-1 uppercase tracking-wider text-destructive">Alertas GPS</p>
-          <div className={`text-3xl font-black ${alertas > 0 ? 'text-destructive' : 'text-success'}`}>{alertas}</div>
+          <div className={`text-3xl font-heading font-semibold ${alertas > 0 ? 'text-destructive' : 'text-success'}`}>{alertas}</div>
         </div>
       </div>
 
@@ -254,7 +254,7 @@ export function DashboardComercialIndividual({ usuario, visitas }: DashboardCome
               )}
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-3xl font-black">{porcentajeMeta}%</span>
+              <span className="text-3xl font-heading font-semibold">{porcentajeMeta}%</span>
               <span className="text-[10px] font-bold text-muted-foreground mt-1">META: {metaPeriodo}</span>
             </div>
           </div>
@@ -317,28 +317,28 @@ export function DashboardComercialIndividual({ usuario, visitas }: DashboardCome
               <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Total Agencias</p>
               <div className="flex items-center">
                 <Building2 className="w-5 h-5 text-primary mr-2" />
-                <span className="text-2xl font-black">{agencias.length}</span>
+                <span className="text-2xl font-heading font-semibold">{agencias.length}</span>
               </div>
             </div>
             <div>
               <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Tiempo Agencias</p>
               <div className="flex items-center">
                 <Clock className="w-5 h-5 text-primary mr-2" />
-                <span className="text-2xl font-black">{formatMinutos(minutosAgencias)}</span>
+                <span className="text-2xl font-heading font-semibold">{formatMinutos(minutosAgencias)}</span>
               </div>
             </div>
             <div>
               <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Total Internas</p>
               <div className="flex items-center">
                 <Briefcase className="w-5 h-5 text-warning mr-2" />
-                <span className="text-2xl font-black">{actividades.length}</span>
+                <span className="text-2xl font-heading font-semibold">{actividades.length}</span>
               </div>
             </div>
             <div>
               <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Tiempo Internas</p>
               <div className="flex items-center">
                 <Clock className="w-5 h-5 text-warning mr-2" />
-                <span className="text-2xl font-black">{formatMinutos(minutosActividades)}</span>
+                <span className="text-2xl font-heading font-semibold">{formatMinutos(minutosActividades)}</span>
               </div>
             </div>
           </div>

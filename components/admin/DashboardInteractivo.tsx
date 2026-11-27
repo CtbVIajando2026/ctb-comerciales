@@ -11,8 +11,8 @@ import { format } from 'date-fns'
 import { es } from 'date-fns/locale'
 import { exportToExcel, buildExcelRow } from '@/lib/exportExcel'
 
-const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4']
-const AREA_COLOR = '#3b82f6'
+const COLORS = ['var(--chart-1)', 'var(--chart-3)', 'var(--chart-2)', 'var(--chart-5)', 'var(--chart-4)', '#3d8fa8']
+const AREA_COLOR = 'var(--chart-1)'
 const ITEMS_PER_PAGE = 10
 
 type VistaType = 'global' | 'ciudad' | 'comercial'
@@ -77,8 +77,8 @@ export function DashboardInteractivo({ data }: { data: any }) {
     const reales = visitas.filter((v: any) => v.estado === 'completada' && !v.es_actividad).length
     const extra = visitas.filter((v: any) => v.estado === 'completada' && v.es_actividad).length
     return [
-      { name: 'Agencias', value: reales, fill: '#3b82f6' }, // primary
-      { name: 'Internas', value: extra, fill: '#f59e0b' }   // warning
+      { name: 'Agencias', value: reales, fill: 'var(--chart-1)' }, // primary
+      { name: 'Internas', value: extra, fill: 'var(--chart-2)' }   // warning
     ]
   }, [visitas])
 
@@ -235,7 +235,7 @@ export function DashboardInteractivo({ data }: { data: any }) {
             <TrendingUp className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h2 className="text-xl font-black tracking-tight leading-tight">Business Intelligence</h2>
+            <h2 className="font-heading text-xl font-semibold tracking-tight leading-tight">Análisis del equipo</h2>
             <p className="text-xs text-muted-foreground mt-0.5">Análisis interactivo de desempeño</p>
           </div>
         </div>
@@ -280,7 +280,7 @@ export function DashboardInteractivo({ data }: { data: any }) {
       {vista === 'global' && (
         <div className="space-y-4 animate-in fade-in duration-300">
           <div className="flex flex-col md:flex-row gap-4 print:hidden w-full">
-            <div className="flex-1 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl border border-border/50 rounded-2xl p-5 shadow-lg flex flex-col">
+            <div className="flex-1 bg-card border border-border rounded-2xl p-5 sombra-suave flex flex-col">
               <div className="flex items-center justify-center space-x-2 mb-4">
                 <Briefcase className="w-4 h-4 text-primary" />
                 <h3 className="font-bold text-xs uppercase tracking-wider text-muted-foreground">Composición del Trabajo</h3>
@@ -300,7 +300,7 @@ export function DashboardInteractivo({ data }: { data: any }) {
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none" style={{top: '-10px'}}>
-                      <span className="text-3xl font-black bg-clip-text text-transparent bg-gradient-to-br from-foreground to-muted-foreground leading-none">
+                      <span className="font-heading text-3xl font-semibold tabular leading-none">
                         {compTrabajoData[0].value + compTrabajoData[1].value}
                       </span>
                       <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider mt-1">Totales</span>
@@ -312,7 +312,7 @@ export function DashboardInteractivo({ data }: { data: any }) {
               </div>
             </div>
 
-            <div className="flex-1 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl border border-border/50 rounded-2xl p-5 shadow-lg flex flex-col">
+            <div className="flex-1 bg-card border border-border rounded-2xl p-5 sombra-suave flex flex-col">
               <div className="flex items-center justify-center space-x-2 mb-4">
                 <Map className="w-4 h-4 text-primary" />
                 <h3 className="font-bold text-xs uppercase tracking-wider text-muted-foreground">Distribución Nacional</h3>
@@ -337,7 +337,7 @@ export function DashboardInteractivo({ data }: { data: any }) {
             </div>
           </div>
 
-          <div className="bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl border border-border/50 rounded-2xl p-5 shadow-lg flex flex-col min-h-[300px] print:hidden">
+          <div className="bg-card border border-border rounded-2xl p-5 sombra-suave flex flex-col min-h-[300px] print:hidden">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center space-x-2">
                 <TrendingUp className="w-4 h-4 text-primary" />
@@ -463,19 +463,19 @@ export function DashboardInteractivo({ data }: { data: any }) {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 print:grid-cols-4">
             <div className="bg-card border border-border p-4 rounded-2xl shadow-sm text-center flex flex-col justify-center">
               <p className="text-[10px] font-bold text-muted-foreground mb-1 uppercase tracking-wider">Visitas (Agencias)</p>
-              <div className="text-3xl font-black text-primary">{visitasRealesCiudad.length}</div>
+              <div className="font-heading text-3xl font-semibold tabular text-primary">{visitasRealesCiudad.length}</div>
             </div>
             <div className="bg-card border border-border p-4 rounded-2xl shadow-sm text-center flex flex-col justify-center">
               <p className="text-[10px] font-bold text-muted-foreground mb-1 uppercase tracking-wider text-secondary-foreground">Actividades Extra</p>
-              <div className="text-3xl font-black text-foreground">{actividadesCiudad.length}</div>
+              <div className="font-heading text-3xl font-semibold tabular text-foreground">{actividadesCiudad.length}</div>
             </div>
             <div className="bg-card border border-border p-4 rounded-2xl shadow-sm text-center flex flex-col justify-center">
               <p className="text-[10px] font-bold text-muted-foreground mb-1 uppercase tracking-wider">Equipo Comercial</p>
-              <div className="text-3xl font-black text-muted-foreground">{comercialesEnCiudad.length}</div>
+              <div className="font-heading text-3xl font-semibold tabular text-muted-foreground">{comercialesEnCiudad.length}</div>
             </div>
             <div className="bg-card border border-border p-4 rounded-2xl shadow-sm text-center flex flex-col justify-center">
               <p className="text-[10px] font-bold text-muted-foreground mb-1 uppercase tracking-wider text-success">Cierre Visitas</p>
-              <div className="text-3xl font-black text-success">
+              <div className="font-heading text-3xl font-semibold tabular text-success">
                 {visitasRealesCiudad.length > 0 ? Math.round((visitasRealesCiudad.filter((v:any)=>v.estado==='completada').length / visitasRealesCiudad.length) * 100) : 0}%
               </div>
             </div>
@@ -497,7 +497,7 @@ export function DashboardInteractivo({ data }: { data: any }) {
                     <XAxis type="number" hide />
                     <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 600, fill: 'var(--foreground)' }} width={80} />
                     <RechartsTooltip cursor={{ fill: 'var(--muted)' }} contentStyle={{ borderRadius: '8px', border: 'none', fontSize: '12px' }} />
-                    <Bar dataKey="visitas" fill="#3b82f6" radius={[0, 4, 4, 0]} barSize={24}>
+                    <Bar dataKey="visitas" fill="var(--chart-1)" radius={[0, 4, 4, 0]} barSize={24}>
                       {rankingComercialesCiudad.map((entry: any, index: number) => (
                         <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                       ))}
@@ -549,7 +549,7 @@ export function DashboardInteractivo({ data }: { data: any }) {
                           <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: 'var(--foreground)' }} />
                           <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: 'var(--muted-foreground)' }} />
                           <RechartsTooltip cursor={{ fill: 'var(--muted)' }} contentStyle={{ borderRadius: '8px', border: 'none', fontSize: '12px' }} />
-                          <Bar dataKey="value" fill="#10b981" radius={[4, 4, 0, 0]} barSize={32}>
+                          <Bar dataKey="value" fill="var(--chart-3)" radius={[4, 4, 0, 0]} barSize={32}>
                             {visitasPorCiudadGlobal.map((entry: any, index: number) => (
                               <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                             ))}
@@ -575,7 +575,7 @@ export function DashboardInteractivo({ data }: { data: any }) {
                           <XAxis type="number" hide />
                           <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 600, fill: 'var(--foreground)' }} width={80} />
                           <RechartsTooltip cursor={{ fill: 'var(--muted)' }} contentStyle={{ borderRadius: '8px', border: 'none', fontSize: '12px' }} />
-                          <Bar dataKey="visitas" fill="#3b82f6" radius={[0, 4, 4, 0]} barSize={16}>
+                          <Bar dataKey="visitas" fill="var(--chart-1)" radius={[0, 4, 4, 0]} barSize={16}>
                             {rankingComercialesGlobal.map((entry: any, index: number) => (
                               <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                             ))}
@@ -594,11 +594,11 @@ export function DashboardInteractivo({ data }: { data: any }) {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 print:grid-cols-4">
             <div className="bg-card p-4 rounded-2xl border border-border shadow-sm flex flex-col justify-center text-center">
               <h3 className="font-bold text-muted-foreground text-[10px] uppercase tracking-wider mb-1">Meta Base</h3>
-              <div className="text-3xl font-black">{metaComercial > 0 ? metaComercial : 'Libre'}</div>
+              <div className="font-heading text-3xl font-semibold tabular">{metaComercial > 0 ? metaComercial : 'Libre'}</div>
             </div>
             <div className="bg-card p-4 rounded-2xl border border-border shadow-sm flex flex-col justify-center text-center">
               <h3 className="font-bold text-muted-foreground text-[10px] uppercase tracking-wider mb-1">Total (30d)</h3>
-              <div className="text-3xl font-black">{visitasDelComercial.length}</div>
+              <div className="font-heading text-3xl font-semibold tabular">{visitasDelComercial.length}</div>
             </div>
             <div className="bg-card p-4 rounded-2xl border border-border shadow-sm flex flex-col justify-center col-span-2">
               <div className="flex items-center justify-between mb-2">
@@ -606,7 +606,7 @@ export function DashboardInteractivo({ data }: { data: any }) {
                 <TrendingUp className="w-3 h-3 text-success" />
               </div>
               <div className="flex items-end space-x-3">
-                <div className="text-3xl font-black text-success leading-none">
+                <div className="font-heading text-3xl font-semibold tabular text-success leading-none">
                   {visitasDelComercial.length > 0 ? Math.round((completadasComercial / visitasDelComercial.length) * 100) : 0}%
                 </div>
                 <div className="flex-1 bg-secondary h-1.5 mb-2 rounded-full overflow-hidden">

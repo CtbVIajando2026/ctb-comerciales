@@ -26,7 +26,7 @@ export default async function AlertasPage() {
     <div className="space-y-6 pb-20 animate-in fade-in duration-500">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black tracking-tight flex items-center text-destructive">
+          <h1 className="text-3xl font-heading font-semibold tracking-tight flex items-center text-destructive">
             <ShieldAlert className="w-8 h-8 mr-3" />
             Desvíos GPS
           </h1>

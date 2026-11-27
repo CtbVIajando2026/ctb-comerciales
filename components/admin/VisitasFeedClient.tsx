@@ -270,14 +270,14 @@ export function VisitasFeedClient({
                     <div className="text-xs font-bold text-muted-foreground">
                       {new Date(v.created_at).toLocaleDateString('es-EC')}
                     </div>
-                    <div className="text-sm font-black text-foreground">
+                    <div className="text-sm font-bold text-foreground">
                       {new Date(v.created_at).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' })}
                     </div>
                     <div className="flex items-center text-xs font-medium text-primary bg-primary/10 w-fit px-2 py-0.5 rounded-full uppercase tracking-wider mt-1">
                       {Array.isArray(v.temas) ? v.temas.join(', ') : (v.temas || (isOpen ? 'En Ruta' : 'Visita'))}
                     </div>
                     {isExceeded && (
-                      <div className="animate-pulse bg-destructive text-destructive-foreground text-[10px] font-black px-2 py-1 rounded mt-2 w-fit uppercase tracking-widest">
+                      <div className="animate-pulse bg-destructive text-destructive-foreground text-[10px] font-bold px-2 py-1 rounded mt-2 w-fit uppercase tracking-widest">
                         ¡Tiempo Excedido!
                       </div>
                     )}
@@ -321,7 +321,7 @@ export function VisitasFeedClient({
                       </button>
                       
                       {isOpen ? (
-                        <div className={`text-xs font-black px-2 py-1 rounded-lg flex items-center justify-end ${isExceeded ? 'bg-destructive/20 text-destructive' : 'bg-primary/20 text-primary'}`}>
+                        <div className={`text-xs font-bold px-2 py-1 rounded-lg flex items-center justify-end ${isExceeded ? 'bg-destructive/20 text-destructive' : 'bg-primary/20 text-primary'}`}>
                           <Timer className={`w-3 h-3 mr-1 ${isExceeded ? 'text-destructive animate-pulse' : 'text-primary animate-pulse'}`} />
                           {minutesOpen} min (Límite: {v.timer_programado_min || 60})
                         </div>

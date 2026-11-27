@@ -117,7 +117,7 @@ export function GastosEntregasClient({ registros, mes }: { registros: RegistroEn
       {/* Encabezado y filtros */}
       <div className="bg-card rounded-3xl p-6 md:p-8 shadow-sm border border-border/50 space-y-5">
         <div>
-          <h1 className="text-2xl md:text-3xl font-black tracking-tight">Gastos y Entregas</h1>
+          <h1 className="text-2xl md:text-3xl font-heading font-semibold tracking-tight">Gastos y Entregas</h1>
           <p className="text-sm text-muted-foreground mt-2 max-w-3xl">
             Registro de lo que los comerciales gastan en visitas (comida, tortas, regalos comprados) y de los souvenirs
             entregados. Es solo para control: contabilidad valida los gastos en la oficina.
@@ -235,7 +235,7 @@ function Kpi({ icon, label, value }: { icon: React.ReactNode, label: string, val
       <div className="flex items-center text-muted-foreground text-xs font-bold uppercase tracking-wider gap-2">
         {icon}<span className="truncate">{label}</span>
       </div>
-      <p className="text-2xl md:text-3xl font-black mt-2 tabular-nums">{value}</p>
+      <p className="text-2xl md:text-3xl font-heading font-semibold mt-2 tabular-nums">{value}</p>
     </div>
   )
 }
@@ -285,7 +285,7 @@ function Tabla({ titulo, cabeceras, filas, vacio, pie, accion }: {
             </tbody>
             {pie && (
               <tfoot>
-                <tr className="bg-muted/30 font-black">
+                <tr className="bg-muted/30 font-bold">
                   {pie.map((c, j) => (
                     <td key={j} className={`px-5 py-2.5 ${j > 0 && j === pie.length - 1 ? 'text-right tabular-nums' : ''}`}>{c}</td>
                   ))}

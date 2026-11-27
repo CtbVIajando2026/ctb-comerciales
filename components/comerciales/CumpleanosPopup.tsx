@@ -42,7 +42,7 @@ export function CumpleanosPopup({ notificacionesHoy }: { notificacionesHoy: Noti
             <PartyPopper className="w-8 h-8 text-white drop-shadow-sm" />
           </div>
           
-          <h2 className="text-2xl font-black text-white tracking-tight drop-shadow-md">
+          <h2 className="text-2xl font-heading font-semibold text-white tracking-tight drop-shadow-md">
             ¡Día de Fiesta!
           </h2>
           <p className="text-white/90 text-sm font-medium mt-1">

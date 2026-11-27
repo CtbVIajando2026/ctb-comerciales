@@ -105,7 +105,7 @@ export function NotificacionesClient({ notificacionesIniciales }: { notificacion
         <div className="space-y-8">
           {hoy.length > 0 && (
             <section>
-              <h2 className="text-xs font-black text-foreground uppercase tracking-widest mb-3 flex items-center">
+              <h2 className="text-xs font-bold text-foreground uppercase tracking-widest mb-3 flex items-center">
                 <span className="w-2 h-2 rounded-full bg-destructive mr-2 animate-pulse"></span>
                 Para Hoy ({hoy.length})
               </h2>
@@ -117,7 +117,7 @@ export function NotificacionesClient({ notificacionesIniciales }: { notificacion
 
           {proximas.length > 0 && (
             <section>
-              <h2 className="text-xs font-black text-muted-foreground uppercase tracking-widest mb-3 flex items-center">
+              <h2 className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-3 flex items-center">
                 Próximos Días ({proximas.length})
               </h2>
               <div className="space-y-3">
