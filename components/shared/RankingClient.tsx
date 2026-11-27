@@ -85,10 +85,10 @@ export function RankingClient({ datos }: { datos: any }) {
       
       {/* HEADER PREMIUM */}
       <div className="flex flex-col items-center justify-center text-center space-y-4 mt-8">
-        <div className="inline-flex items-center justify-center p-4 bg-gradient-to-tr from-amber-500/20 to-orange-500/20 rounded-2xl mb-2 backdrop-blur-md border border-amber-500/30 shadow-[0_0_30px_rgba(245,158,11,0.15)]">
-          <Crown className="w-10 h-10 text-amber-400 drop-shadow-[0_0_10px_rgba(251,191,36,0.5)]" />
+        <div className="inline-flex items-center justify-center p-3 bg-card rounded-2xl mb-2 border border-border sombra-suave">
+          <Crown className="w-8 h-8 text-ctb-orange" />
         </div>
-        <h1 className="text-4xl md:text-6xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-400 to-amber-500 drop-shadow-sm">
+        <h1 className="font-heading text-3xl md:text-5xl font-semibold tracking-tight text-foreground">
           Salón de la Fama
         </h1>
         <p className="text-muted-foreground font-medium tracking-wide flex items-center justify-center gap-2">

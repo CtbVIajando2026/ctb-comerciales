@@ -4,8 +4,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card'
-import { Building2 } from 'lucide-react'
+import { Plane } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 
 export default function LoginPage() {
@@ -35,7 +34,13 @@ export default function LoginPage() {
     })
     
     if (authError) {
-      setError(authError.message)
+      setError(
+        authError.message.toLowerCase().includes('invalid login')
+          ? 'Correo o contraseña incorrectos.'
+          : authError.message.toLowerCase().includes('email not confirmed')
+            ? 'Tu correo aún no está confirmado. Avisa al administrador.'
+            : 'No se pudo iniciar sesión. Revisa tu conexión e inténtalo otra vez.'
+      )
       setLoading(false)
       return
     }
@@ -71,53 +76,66 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-muted/40 p-4">
-      <Card className="w-full max-w-md shadow-lg border-primary/10">
-        <CardHeader className="space-y-3 text-center pb-6">
-          <div className="mx-auto w-12 h-12 bg-primary rounded-xl flex items-center justify-center mb-2">
-            <Building2 className="w-7 h-7 text-primary-foreground" />
-          </div>
-          <CardTitle className="text-2xl font-bold tracking-tight">CTB Viajando</CardTitle>
-          <CardDescription>Ingresa al Módulo de Comerciales</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">Correo electrónico</Label>
-              <Input 
-                id="email" 
-                name="email" 
-                type="email" 
-                placeholder="juan@ctb.com.ec" 
-                required 
-                className="h-12"
+    <main className="min-h-screen flex flex-col items-center justify-center bg-background px-5 py-10">
+      <div className="w-full max-w-sm animate-in fade-in slide-in-from-bottom-2 duration-500">
+        {/* Marca */}
+        <div className="flex flex-col items-center text-center mb-8">
+          <img src="/logo.png" alt="CTB Mayorista de Turismo" className="h-24 w-24 object-contain" />
+          <h1 className="font-heading text-2xl font-semibold mt-3">Módulo Comercial</h1>
+          <p className="text-sm text-muted-foreground mt-1">Visitas, agencias y metas del equipo CTB</p>
+        </div>
+
+        {/* Tarjeta tipo pase */}
+        <div className="bg-card rounded-2xl border border-border sombra-suave overflow-hidden">
+          <form onSubmit={handleSubmit} className="p-6 space-y-4">
+            <div className="space-y-1.5">
+              <Label htmlFor="email" className="text-[13px]">Correo electrónico</Label>
+              <Input
+                id="email"
+                name="email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                placeholder="nombre@ctb.com.ec"
+                required
+                className="h-12 rounded-xl text-base"
               />
             </div>
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="password">Contraseña</Label>
-              </div>
-              <Input 
-                id="password" 
-                name="password" 
-                type="password" 
-                required 
-                className="h-12"
+            <div className="space-y-1.5">
+              <Label htmlFor="password" className="text-[13px]">Contraseña</Label>
+              <Input
+                id="password"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                required
+                className="h-12 rounded-xl text-base"
               />
             </div>
-            
+
             {error && (
-              <div className="p-3 bg-destructive/15 text-destructive text-sm rounded-md font-medium border border-destructive/20">
+              <p role="alert" className="px-3.5 py-2.5 bg-destructive/5 text-destructive text-sm rounded-xl border border-destructive/20">
                 {error}
-              </div>
+              </p>
             )}
-            
-            <Button type="submit" className="w-full h-12 text-base mt-2" disabled={loading}>
-              {loading ? "Iniciando sesión..." : "Ingresar"}
+
+            <Button type="submit" className="w-full h-12 rounded-xl text-base font-semibold mt-1" disabled={loading}>
+              {loading ? "Ingresando…" : "Ingresar"}
             </Button>
           </form>
-        </CardContent>
-      </Card>
-    </div>
+
+          <div className="perforacion px-6">
+            <div className="flex items-center gap-2 text-border">
+              <span className="ruta-punteada h-1 flex-1" />
+              <Plane className="size-3.5 text-ctb-orange rotate-45" />
+              <span className="ruta-punteada h-1 flex-1" />
+            </div>
+          </div>
+          <p className="px-6 py-4 text-center text-xs text-muted-foreground">
+            ¿Olvidaste tu contraseña? Pídele al administrador que la restablezca.
+          </p>
+        </div>
+      </div>
+    </main>
   )
 }
