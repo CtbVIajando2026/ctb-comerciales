@@ -307,7 +307,7 @@ export function MapaGlobalWrapper({
                       <p className="text-xs font-medium text-muted-foreground mt-1 flex items-center">
                         <span className="text-foreground">{v.usuarios?.nombre}</span> 
                         <span className="mx-1.5 opacity-30">•</span> 
-                        {new Date(v.created_at).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' })}
+                        {new Date(v.created_at).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Guayaquil', hour12: false })}
                       </p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">

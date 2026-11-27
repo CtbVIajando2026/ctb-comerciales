@@ -134,7 +134,7 @@ export function AgenciaDetalleClient({ dataInicial, backUrl = "/comerciales/agen
                     <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-3 rounded-2xl border border-border bg-background shadow-sm space-y-1">
                       <div className="flex items-center justify-between mb-1">
                         <span className="text-[10px] font-bold text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
-                          {new Date(h.created_at).toLocaleDateString()}
+                          {new Date(h.created_at).toLocaleDateString('es-EC', { timeZone: 'America/Guayaquil' })}
                         </span>
                         <span className="text-[10px] uppercase font-bold text-primary">{Array.isArray(h.temas) ? h.temas.join(', ') : (h.temas || 'Visita')}</span>
                       </div>

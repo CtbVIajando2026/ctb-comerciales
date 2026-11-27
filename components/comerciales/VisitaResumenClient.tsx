@@ -56,13 +56,13 @@ export function VisitaResumenClient({ visita }: { visita: any }) {
   const formatTime = (timeStr: string | null) => {
     if (!timeStr) return ''
     const d = new Date(timeStr)
-    return d.toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' })
+    return d.toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Guayaquil', hour12: false })
   }
 
   const formatDate = (dateStr: string | null) => {
     if (!dateStr) return ''
     const d = new Date(dateStr)
-    return d.toLocaleDateString('es-EC', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+    return d.toLocaleDateString('es-EC', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/Guayaquil', hour12: false })
   }
 
   const duracion = visita.hora_checkout 

@@ -346,8 +346,7 @@ export function MiDiaInteligenteClient({ visitas: visitasIniciales }: MiDiaIntel
     const d = new Date(iso)
     return d.toLocaleString('es-EC', { 
       weekday: 'short', month: 'short', day: 'numeric', 
-      hour: '2-digit', minute: '2-digit' 
-    })
+      hour: '2-digit', minute: '2-digit', timeZone: 'America/Guayaquil', hour12: false })
   }
 
   const formatMinutos = (mins: number) => {

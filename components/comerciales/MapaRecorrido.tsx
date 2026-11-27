@@ -214,12 +214,12 @@ export default function MapaRecorrido({ visitas }: MapaRecorridoProps) {
                 <div className="text-xs space-y-1">
                   <div className="flex justify-between w-40">
                     <span className="text-muted-foreground">Llegada:</span> 
-                     <span className="font-medium">{parseUTC(v.hora_checkin).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' })}</span>
+                     <span className="font-medium">{parseUTC(v.hora_checkin).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Guayaquil', hour12: false })}</span>
                   </div>
                   {v.hora_checkout && (
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Salida:</span> 
-                       <span className="font-medium">{parseUTC(v.hora_checkout).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' })}</span>
+                       <span className="font-medium">{parseUTC(v.hora_checkout).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Guayaquil', hour12: false })}</span>
                     </div>
                   )}
                   {v.hora_checkout ? (

@@ -268,10 +268,10 @@ export function VisitasFeedClient({
                 <div key={v.id} className={`p-4 hover:bg-muted/50 transition-colors flex flex-col md:flex-row gap-4 ${isExceeded ? 'bg-destructive/5 border-l-4 border-l-destructive' : ''}`}>
                   <div className="md:w-48 shrink-0 space-y-1">
                     <div className="text-xs font-bold text-muted-foreground">
-                      {new Date(v.created_at).toLocaleDateString('es-EC')}
+                      {new Date(v.created_at).toLocaleDateString('es-EC', { timeZone: 'America/Guayaquil' })}
                     </div>
                     <div className="text-sm font-bold text-foreground">
-                      {new Date(v.created_at).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' })}
+                      {new Date(v.created_at).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Guayaquil', hour12: false })}
                     </div>
                     <div className="flex items-center text-xs font-medium text-primary bg-primary/10 w-fit px-2 py-0.5 rounded-full uppercase tracking-wider mt-1">
                       {Array.isArray(v.temas) ? v.temas.join(', ') : (v.temas || (isOpen ? 'En Ruta' : 'Visita'))}

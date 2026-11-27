@@ -46,7 +46,7 @@ export function NotificacionesClient({ notificacionesIniciales }: { notificacion
               {n.tipo === 'cumpleanos' ? 'Cumpleaños' : n.tipo === 'aniversario' ? 'Aniversario' : 'Seguimiento'}
             </span>
             <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${n.es_hoy ? 'bg-destructive text-destructive-foreground animate-pulse' : 'bg-muted text-muted-foreground'}`}>
-              {n.es_hoy ? 'HOY' : new Date(n.fecha).toLocaleDateString('es-EC', { day: 'numeric', month: 'short' })}
+              {n.es_hoy ? 'HOY' : new Date(n.fecha).toLocaleDateString('es-EC', { day: 'numeric', month: 'short', timeZone: 'America/Guayaquil' })}
             </span>
           </div>
           <h3 className="font-bold text-foreground line-clamp-1">{n.titulo}</h3>
