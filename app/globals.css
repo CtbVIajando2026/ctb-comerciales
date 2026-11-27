@@ -139,8 +139,9 @@
   --input: rgb(255 255 255 / 0.12);
   --ring: #4a9fe0;
 
-  --chart-1: #4a9fe0;
-  --chart-2: #f59a3c;
+  /* Validados con dataviz/validate_palette.js contra la superficie oscura */
+  --chart-1: #3a8fd0;
+  --chart-2: #d0721a;
   --chart-3: #86c95a;
   --chart-4: #9a9ea6;
   --chart-5: #2a5a80;
