@@ -15,13 +15,17 @@ export async function crearAgenciaRapida(data: {
   otrosContactos: { nombre: string; cargo: string; cumpleanos: string | null; telefono: string | null; email: string | null }[]
   gps_lat: number | null
   gps_lng: number | null
+  /** Si la agencia ya se creó en un intento anterior (sync offline), solo se insertan los contactos */
+  agencia_id_existente?: string | null
 }) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) throw new Error("No autenticado")
 
-  // 1. Insertar Agencia
-  const { data: agencia, error: errorAgencia } = await supabase
+  // 1. Insertar Agencia (o reutilizar la creada en un intento anterior)
+  const { data: agencia, error: errorAgencia } = data.agencia_id_existente
+    ? await supabase.from('agencias').select('id, nombre').eq('id', data.agencia_id_existente).single()
+    : await supabase
     .from('agencias')
     .insert({
       nombre: data.nombre,
@@ -83,12 +87,13 @@ export async function crearAgenciaRapida(data: {
     
     if (errorContacto) {
       console.error("Error creando contactos:", errorContacto)
+      return { agencia, contacto: null, errorContactos: errorContacto.message }
     } else if (nuevosContactos && nuevosContactos.length > 0) {
       contactoRegistrado = nuevosContactos[0] // Retornamos el Gerente para auto-seleccionarlo
     }
   }
 
-  return { agencia, contacto: contactoRegistrado }
+  return { agencia, contacto: contactoRegistrado, errorContactos: null as string | null }
 }
 
 export async function obtenerAgenciasDirectorio() {

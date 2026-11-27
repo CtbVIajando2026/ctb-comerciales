@@ -15,7 +15,7 @@ export function calcularHorasMuertas(
   toleranciaMinutos: number = 15
 ): number {
   const d = new Date(`${fechaISO}T12:00:00-05:00`); // Mediodía para asegurar el día correcto en EC
-  const diaSemana = d.getDay();
+  const diaSemana = d.getUTCDay(); // 12:00 EC = 17:00 UTC, mismo día
   // Si es sábado (6) o domingo (0), no hay horas muertas
   if (diaSemana === 0 || diaSemana === 6) {
     return 0;
@@ -25,9 +25,12 @@ export function calcularHorasMuertas(
   const finJornada = new Date(`${fechaISO}T18:00:00-05:00`).getTime();
   
   // Usamos la hora actual para calcular hasta qué momento evaluar si es el día de hoy
-  const ahoraStr = new Date().toLocaleString("en-US", {timeZone: "America/Guayaquil"});
-  const ahora = new Date(ahoraStr).getTime();
-  const fechaHoyISO = new Date(ahoraStr).toISOString().split('T')[0];
+  // `ahora` es un instante absoluto (no depende de la zona del servidor);
+  // la fecha de "hoy" se calcula explícitamente en hora de Ecuador.
+  const ahora = Date.now();
+  const fechaHoyISO = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Guayaquil', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(new Date(ahora)); // YYYY-MM-DD
 
   let finAnalisis = finJornada;
   // Si es el día de hoy y todavía no son las 18:00, solo calculamos las horas muertas hasta AHORA

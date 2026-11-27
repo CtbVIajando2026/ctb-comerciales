@@ -54,7 +54,7 @@ export function NuevaActividadButton() {
       setSolicitante("")
       router.push(`/comerciales/visitas/${nuevaActividad.id}`)
     } catch (error) {
-      toast.error("Error", { description: "No se pudo iniciar la actividad." })
+      toast.error("Error", { description: "No se pudo iniciar la actividad. Si tienes una visita o actividad en curso, finalízala primero." })
     } finally {
       setIniciando(false)
     }

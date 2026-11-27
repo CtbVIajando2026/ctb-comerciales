@@ -123,6 +123,7 @@ export function buildExcelRow(v: any): ExcelRow {
     day: '2-digit',
     hour: '2-digit',
     minute: '2-digit',
+    timeZone: 'America/Guayaquil',
   });
 
   let alertaLejania = 'No';
@@ -582,8 +583,8 @@ export async function exportToExcel(rows: ExcelRow[], filename: string, rawVisit
       let registroAlmuerzo = 'No';
 
       if (completadas.length > 0) {
-        primer = new Date(completadas[0].hora_checkin).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' });
-        ultimo = new Date(completadas[completadas.length - 1].hora_checkout!).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' });
+        primer = new Date(completadas[0].hora_checkin).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Guayaquil' });
+        ultimo = new Date(completadas[completadas.length - 1].hora_checkout!).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Guayaquil' });
       }
 
       visitasDelDia.forEach(v => {
@@ -864,7 +865,7 @@ export async function exportToExcel(rows: ExcelRow[], filename: string, rawVisit
     // ── FILA 2: Sub-título / leyenda de grupos ────────────────────────────────
     controlWs.mergeCells('B2:R2');
     const subCell = controlWs.getCell('B2');
-    subCell.value = `Resumen diario agrupado por comercial — Generado: ${new Date().toLocaleString('es-EC')}`;
+    subCell.value = `Resumen diario agrupado por comercial — Generado: ${new Date().toLocaleString('es-EC', { timeZone: 'America/Guayaquil' })}`;
     subCell.font = { size: 10, italic: true, color: { argb: 'FF475569' } };
     subCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
     subCell.alignment = { vertical: 'middle', horizontal: 'center' };

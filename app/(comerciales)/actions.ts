@@ -1,6 +1,6 @@
 'use server'
 
-import { createClient } from '@/lib/supabase/server'
+import { createClient, createAdminClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
 import { calcularDistanciaMetros } from '@/lib/geolocation'
 
@@ -77,22 +77,22 @@ export async function iniciarVisita(data: {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return { success: false, error: "No autenticado" }
 
-    // Evitar múltiples visitas abiertas
-    const { data: visitaActiva } = await supabase
+    // Evitar múltiples visitas abiertas (limit(1) para no fallar si ya hubiera más de una)
+    const { data: abiertas } = await supabase
       .from('visitas')
       .select('id')
       .eq('comercial_id', user.id)
       .eq('estado', 'abierta')
-      .maybeSingle()
+      .limit(1)
 
-    if (visitaActiva) {
+    if (abiertas && abiertas.length > 0) {
       return { success: false, error: "Ya tienes una visita en curso. Debes finalizarla antes de iniciar otra." }
     }
 
     let distanciaCheckin: number | null = null;
     let alertaFraudeCheckin = false;
 
-    if (data.gps_lat && data.gps_lng) {
+    if (data.gps_lat != null && data.gps_lng != null) {
       const { data: agencia } = await supabase
         .from('agencias')
         .select('gps_lat_referencia, gps_lng_referencia, gps_lat_registro, gps_lng_registro')
@@ -172,16 +172,26 @@ export async function cerrarVisita(visitaId: string, data: {
 
   const entregas = data.entregas || []
 
+  // Idempotencia: si la visita ya fue cerrada (doble clic, reintento offline),
+  // no volver a sumar puntos ni registrar regalos.
+  const { data: actual } = await supabase
+    .from('visitas')
+    .select('*')
+    .eq('id', visitaId)
+    .eq('comercial_id', user.id)
+    .maybeSingle()
+
+  if (!actual) throw new Error("Visita no encontrada")
+  if (actual.estado !== 'abierta') {
+    return { ...actual, meta_alcanzada: false, puntosGanados: 0, ya_cerrada: true }
+  }
+
   let distanciaCheckout: number | null = null;
   let alertaFraudeCheckout = false;
 
-  if (data.gps_lat_checkout && data.gps_lng_checkout) {
-    const { data: v } = await supabase
-      .from('visitas')
-      .select('agencia_id')
-      .eq('id', visitaId)
-      .single()
-      
+  if (data.gps_lat_checkout != null && data.gps_lng_checkout != null) {
+    const v = actual
+
     if (v?.agencia_id) {
       const { data: agencia } = await supabase
         .from('agencias')
@@ -219,18 +229,23 @@ export async function cerrarVisita(visitaId: string, data: {
     })
     .eq('id', visitaId)
     .eq('comercial_id', user.id) // Seguridad extra
+    .eq('estado', 'abierta') // Solo cierra una vez aunque lleguen dos peticiones a la vez
     .select()
-    .single()
+    .maybeSingle()
 
   if (error) {
     console.error("Error cerrando visita:", error)
     throw new Error(error.message)
   }
 
+  if (!visita) {
+    // Otra petición la cerró justo antes: no duplicar puntos ni regalos
+    return { ...actual, estado: 'completada', meta_alcanzada: false, puntosGanados: 0, ya_cerrada: true }
+  }
+
   // Insertar entregas si las hay
   if (entregas.length > 0) {
-    const { data: v } = await supabase.from('visitas').select('agencia_id').eq('id', visitaId).single()
-    const agencia_id = v?.agencia_id
+    const agencia_id = actual.agencia_id
     
     if (agencia_id) {
       const entregasInsert = entregas.map((e: any) => ({
@@ -274,7 +289,9 @@ export async function cerrarVisita(visitaId: string, data: {
     .eq('estado', 'completada')
     .gte('hora_checkout', inicioDiaEcuador)
 
-  const meta_alcanzada = count === metaDiaria
+  // El bono se da una sola vez: en el cierre que hace llegar el conteo a la meta
+  // (los cierres son idempotentes, así que el conteo sube de 1 en 1)
+  const meta_alcanzada = metaDiaria > 0 && count === metaDiaria
 
   // --- NUEVA LÓGICA DE GAMIFICACIÓN ---
   let puntosGanados = 100; // Base
@@ -293,10 +310,10 @@ export async function cerrarVisita(visitaId: string, data: {
   // Bono de Viaje a Otra Ciudad
   try {
     const { data: userData } = await supabase.from('usuarios_perfil').select('ciudad_zona').eq('id', user.id).maybeSingle()
-    const { data: vData } = await supabase.from('visitas').select('agencias(ciudad)').eq('id', visitaId).maybeSingle()
+    const { data: agenciaData } = actual.agencia_id ? await supabase.from('agencias').select('ciudad').eq('id', actual.agencia_id).maybeSingle() : { data: null }
     
     const ciudadComercial = userData?.ciudad_zona?.trim().toLowerCase()
-    const ciudadAgencia = vData?.agencias?.ciudad?.trim().toLowerCase()
+    const ciudadAgencia = agenciaData?.ciudad?.trim().toLowerCase()
 
     if (ciudadComercial && ciudadAgencia && ciudadComercial !== ciudadAgencia) {
       puntosGanados += 150;
@@ -310,30 +327,31 @@ export async function cerrarVisita(visitaId: string, data: {
     puntosGanados += 200;
   }
 
-  // Actualizar tabla comercial_gamificacion
+  // Actualizar comercial_gamificacion de forma atómica (función SQL con service role:
+  // evita perder puntos con cierres simultáneos y reinicia los puntos cada mes).
   try {
-    // 1. Asegurar que existe el registro (ignora si ya existe por el constraint)
-    const { error: insErr } = await supabase.from('comercial_gamificacion').insert({ comercial_id: user.id })
-    
-    // 2. Traer registro actual
-    const { data: gData } = await supabase.from('comercial_gamificacion').select('*').eq('comercial_id', user.id).single()
-    
-    if (gData) {
-      let nuevaRacha = gData.racha_dias || 0
-      let nuevaUltimaFecha = gData.ultima_visita_fecha
-      
-      // Si la meta fue alcanzada HOY, y la racha no se ha incrementado hoy:
-      if (meta_alcanzada && gData.ultima_visita_fecha !== ecDateStr) {
-         nuevaRacha += 1
-         nuevaUltimaFecha = ecDateStr
+    const admin = await createAdminClient()
+    const { error: rpcError } = await admin.rpc('sumar_puntos_gamificacion', {
+      p_comercial_id: user.id,
+      p_puntos: puntosGanados,
+      p_fecha: ecDateStr,
+      p_meta_hoy: meta_alcanzada
+    })
+
+    if (rpcError) {
+      // Fallback mientras la migración 20261127000000 no esté aplicada
+      console.error("RPC sumar_puntos_gamificacion no disponible, usando fallback:", rpcError.message)
+      await admin.from('comercial_gamificacion').upsert({ comercial_id: user.id }, { onConflict: 'comercial_id', ignoreDuplicates: true })
+      const { data: gData } = await admin.from('comercial_gamificacion').select('*').eq('comercial_id', user.id).single()
+      if (gData) {
+        const sumaRacha = meta_alcanzada && gData.ultima_visita_fecha !== ecDateStr
+        await admin.from('comercial_gamificacion').update({
+          puntos_mes_actual: (gData.puntos_mes_actual || 0) + puntosGanados,
+          xp_total: (gData.xp_total || 0) + puntosGanados,
+          racha_dias: (gData.racha_dias || 0) + (sumaRacha ? 1 : 0),
+          ultima_visita_fecha: sumaRacha ? ecDateStr : gData.ultima_visita_fecha
+        }).eq('comercial_id', user.id)
       }
-      
-      await supabase.from('comercial_gamificacion').update({
-        puntos_mes_actual: (gData.puntos_mes_actual || 0) + puntosGanados,
-        xp_total: (gData.xp_total || 0) + puntosGanados,
-        racha_dias: nuevaRacha,
-        ultima_visita_fecha: nuevaUltimaFecha
-      }).eq('comercial_id', user.id)
     }
   } catch (err) {
     console.error("Error actualizando gamificacion:", err)
@@ -406,6 +424,18 @@ export async function iniciarActividad(
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) throw new Error("No autenticado")
+
+  // Evitar múltiples visitas/actividades abiertas
+  const { data: abiertas } = await supabase
+    .from('visitas')
+    .select('id')
+    .eq('comercial_id', user.id)
+    .eq('estado', 'abierta')
+    .limit(1)
+
+  if (abiertas && abiertas.length > 0) {
+    throw new Error("Ya tienes una visita o actividad en curso. Debes finalizarla antes de iniciar otra.")
+  }
 
   const { data, error } = await supabase
     .from('visitas')

@@ -96,7 +96,8 @@ export function AgenciaRegistroModal({ isOpen, onClose, onSuccess, ciudadInicial
       
       onSuccess(
         { id: tempId, nombre, direccion, ciudad }, 
-        gerenteNombre ? { id: `temp_contacto_${Date.now()}`, nombre: gerenteNombre } : null
+        // ID derivado del de la agencia para poder enlazarlo al sincronizar
+        gerenteNombre ? { id: `${tempId}_contacto`, nombre: gerenteNombre } : null
       )
       onClose()
       
@@ -118,9 +119,13 @@ export function AgenciaRegistroModal({ isOpen, onClose, onSuccess, ciudadInicial
         return
       }
 
-      const { agencia, contacto } = await crearAgenciaRapida(payload)
-      
-      toast.success("Agencia Registrada", { description: `${nombre} ha sido añadida a la base de datos.` })
+      const { agencia, contacto, errorContactos } = await crearAgenciaRapida(payload)
+
+      if (errorContactos) {
+        toast.warning("Agencia registrada sin contactos", { description: `${nombre} se guardó, pero los contactos no. Agrégalos desde la ficha de la agencia.`, duration: 8000 })
+      } else {
+        toast.success("Agencia Registrada", { description: `${nombre} ha sido añadida a la base de datos.` })
+      }
       onSuccess(agencia, contacto)
       onClose()
       

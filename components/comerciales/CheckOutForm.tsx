@@ -185,7 +185,7 @@ export function CheckOutForm({ onSubmit, esActividad = false }: CheckOutFormProp
                         <div className="w-full">
                           <Select 
                             value={entrega.cantidad.toString()} 
-                            onValueChange={(v) => updateEntrega(index, 'cantidad', parseInt(v) || 1)}
+                            onValueChange={(v) => updateEntrega(index, 'cantidad', parseInt(v ?? '') || 1)}
                           >
                             <SelectTrigger className="h-10">
                               <SelectValue placeholder="Cantidad" />

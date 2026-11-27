@@ -218,7 +218,7 @@ export function VisitaResumenClient({ visita }: { visita: any }) {
               <div className="flex space-x-2">
                 <Select 
                   value={nuevoRegaloCant} 
-                  onValueChange={setNuevoRegaloCant}
+                  onValueChange={(v) => setNuevoRegaloCant(v ?? '1')}
                 >
                   <SelectTrigger className="w-[80px] h-10 bg-background">
                     <SelectValue placeholder="Cant" />
