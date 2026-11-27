@@ -231,7 +231,12 @@ export function VisitasFeedClient({
       <div className="bg-card border border-border rounded-3xl shadow-sm overflow-hidden">
         <div className="p-4 border-b border-border bg-muted/30 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <h2 className="font-bold text-foreground">Resultados ({filtradas.length})</h2>
+            <h2 className="font-bold text-foreground">
+              Resultados ({filtradas.length})
+              {visitasIniciales.length >= 1000 && (
+                <span className="ml-2 text-xs font-medium text-muted-foreground">· últimas 1000 visitas; el historial completo está en Reportes (Excel)</span>
+              )}
+            </h2>
             {totalMinutos > 0 && (
               <span className="text-xs font-bold bg-primary/20 text-primary px-2 py-1 rounded-lg flex items-center">
                 <Timer className="w-3.5 h-3.5 mr-1" />

@@ -41,7 +41,7 @@ export async function obtenerContactos(agenciaId: string) {
 export async function crearContacto(agenciaId: string, nombre: string, cargo?: string, telefono?: string, email?: string, cumpleanos?: string) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) throw new Error("No autenticado")
+  if (!user) return null // el formulario muestra el aviso; lanzar aquí lo dejaba trabado
 
   const { data, error } = await supabase
     .from('agencia_contactos')

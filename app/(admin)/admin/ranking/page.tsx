@@ -1,10 +1,10 @@
-import { obtenerDatosHistoricosAdmin } from "@/app/(admin)/adminActions"
+import { obtenerComercialesRanking } from "@/app/(admin)/rankingActions"
 import { RankingClient } from "@/components/shared/RankingClient"
 
 export const dynamic = 'force-dynamic'
 
 export default async function AdminRankingPage() {
-  const datos = await obtenerDatosHistoricosAdmin()
+  const datos = await obtenerComercialesRanking()
 
   return (
     <div className="p-4 bg-muted/10 min-h-screen">

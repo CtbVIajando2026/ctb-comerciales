@@ -1,7 +1,7 @@
 'use server'
 
 import { createAdminClient } from '@/lib/supabase/server'
-import { requireAdmin, requireUser } from '@/lib/auth'
+import { requireAdmin } from '@/lib/auth'
 import { revalidatePath } from 'next/cache'
 
 export async function crearComercialAdmin(data: {
@@ -244,7 +244,7 @@ export async function obtenerMetricasEnVivo(fechaStr?: string) {
 
 
 export async function obtenerDatosHistoricosAdmin() {
-  await requireUser()
+  await requireAdmin()
   const supabase = await createAdminClient()
   
   const now = new Date()

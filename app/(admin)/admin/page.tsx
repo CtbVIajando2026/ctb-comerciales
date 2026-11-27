@@ -34,7 +34,7 @@ export default async function AdminDashboardPage() {
             {perfil?.nombre_completo || 'Administrador'}
           </p>
           <p className="text-sm font-medium text-muted-foreground/90 mt-1 capitalize">
-            {new Date().toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'long' })}
+            {new Date().toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Guayaquil' })}
           </p>
         </div>
         <div className="flex items-center space-x-4 shrink-0">

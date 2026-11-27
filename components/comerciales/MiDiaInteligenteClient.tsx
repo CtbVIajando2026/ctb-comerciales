@@ -44,7 +44,11 @@ type FiltroModo = 'hoy' | 'semana' | 'mes' | 'personalizado'
 
 export function MiDiaInteligenteClient({ visitas: visitasIniciales }: MiDiaInteligenteClientProps) {
   const supabase = createClient()
-  const hoyDate = new Date()
+  // "Hoy" en hora de Ecuador (no la del navegador); hoyDate queda a medianoche local
+  // con la fecha de Ecuador para que los cálculos de semana/mes siguientes cuadren.
+  const [hoyY, hoyM, hoyD] = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil' })
+    .format(new Date()).split('-').map(Number)
+  const hoyDate = new Date(hoyY, hoyM - 1, hoyD)
   const pad = (n: number) => n.toString().padStart(2, '0')
   const toLocalISOString = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
   
@@ -125,21 +129,16 @@ export function MiDiaInteligenteClient({ visitas: visitasIniciales }: MiDiaIntel
             registro_regalos(tipo, cantidad, descripcion, costo)
           `)
           .eq('comercial_id', user.id)
-          .in('estado', ['en_curso', 'completada'])
+          .in('estado', ['abierta', 'completada'])
           .gte('hora_checkin', dInicio.toISOString())
           .lte('hora_checkin', dFin.toISOString())
           .order('hora_checkin', { ascending: false })
 
         if (nuevasVisitas) {
           const mapeadas = nuevasVisitas.map((v, idx) => {
-            // MOCK DATA PARA DEMO: Si no hay GPS, inventamos uno por Cuenca (-2.9001, -79.0059)
-            let finalLat = v.gps_lat
-            let finalLng = v.gps_lng
-            if (!finalLat || !finalLng) {
-              // Rango de dispersión más realista para un recorrido en Cuenca (aprox 3-4 km)
-              finalLat = -2.9001 + (Math.random() * 0.03 - 0.015)
-              finalLng = -79.0059 + (Math.random() * 0.03 - 0.015)
-            }
+            // Sin GPS real se deja vacío: el mapa solo muestra ubicaciones registradas
+            const finalLat = v.gps_lat
+            const finalLng = v.gps_lng
             
             return {
               id: v.id,
@@ -287,17 +286,8 @@ export function MiDiaInteligenteClient({ visitas: visitasIniciales }: MiDiaIntel
       filtradas = filtradas.filter(v => v.es_actividad)
     }
 
-    // 2. Mapear Mock GPS para DEMO
-    return filtradas.map(v => {
-      let finalLat = v.gps_lat
-      let finalLng = v.gps_lng
-      if (!finalLat || !finalLng) {
-        // Cuenca
-        finalLat = -2.9001 + (Math.random() * 0.03 - 0.015)
-        finalLng = -79.0059 + (Math.random() * 0.03 - 0.015)
-      }
-      return { ...v, gps_lat: finalLat, gps_lng: finalLng }
-    })
+    // Las visitas sin GPS real no se dibujan en el mapa (antes se inventaban coordenadas)
+    return filtradas
   }, [visitasDB, busqueda, filtroTipo])
 
   // Calcular Métricas para el Dash

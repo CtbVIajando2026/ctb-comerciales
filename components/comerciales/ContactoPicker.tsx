@@ -1,5 +1,6 @@
 "use client"
 
+import { toast } from "sonner"
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { User, UserPlus, Check, Phone, Mail, Calendar } from "lucide-react"
@@ -34,8 +35,12 @@ export function ContactoPicker({ agenciaId, selectedContactoId, onSelect }: Cont
   const handleCrearNuevo = async () => {
     if (!nuevoNombre.trim()) return
     setLoading(true)
-    const nuevo = await crearContacto(agenciaId, nuevoNombre, nuevoCargo, nuevoTelefono, nuevoEmail, nuevoCumpleanos)
-    if (nuevo) {
+    try {
+      const nuevo = await crearContacto(agenciaId, nuevoNombre, nuevoCargo, nuevoTelefono, nuevoEmail, nuevoCumpleanos)
+      if (!nuevo) {
+        toast.error("No se guardó el contacto", { description: "Revisa tu conexión o vuelve a iniciar sesión e inténtalo otra vez." })
+        return
+      }
       setContactos([...contactos, nuevo])
       onSelect(nuevo)
       setCreandoNuevo(false)
@@ -44,8 +49,11 @@ export function ContactoPicker({ agenciaId, selectedContactoId, onSelect }: Cont
       setNuevoTelefono("")
       setNuevoEmail("")
       setNuevoCumpleanos("")
+    } catch {
+      toast.error("No se guardó el contacto", { description: "Revisa tu conexión e inténtalo otra vez." })
+    } finally {
+      setLoading(false)
     }
-    setLoading(false)
   }
 
   return (

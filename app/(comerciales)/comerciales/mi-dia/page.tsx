@@ -44,7 +44,7 @@ export default async function MiDiaMetricsPage() {
       registro_regalos(tipo, cantidad, descripcion, costo)
     `)
     .eq('comercial_id', user.id)
-    .in('estado', ['en_curso', 'completada'])
+    .in('estado', ['abierta', 'completada'])
     .gte('hora_checkin', inicioDiaEcuador)
     .order('hora_checkin', { ascending: false })
 

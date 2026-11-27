@@ -56,7 +56,8 @@ export function DashboardInteractivo({ data }: { data: any }) {
   }, [visitasRaw, timeFilter, specificDate])
 
   // ---------------- DATOS GLOBALES ----------------
-  const totalVisitas = visitas.length
+  // Las visitas cerradas por el sistema no cuentan en métricas (ni en el total ni en la conversión)
+  const totalVisitas = visitas.filter((v: any) => v.estado !== 'cerrada_sistema').length
   const completadas = visitas.filter((v: any) => v.estado === 'completada').length
   const conversionRate = totalVisitas > 0 ? Math.round((completadas / totalVisitas) * 100) : 0
 
