@@ -2,11 +2,10 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { ArrowLeft, MapPin } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import Link from "next/link"
+import { MapPin } from "lucide-react"
 import { VisitaTimer } from "@/components/comerciales/VisitaTimer"
 import { CheckOutForm } from "@/components/comerciales/CheckOutForm"
+import { EncabezadoFlujo } from "@/components/comerciales/NuevaVisitaPiezas"
 import { cerrarVisita } from "@/app/(comerciales)/actions"
 import { toast } from "sonner"
 import confetti from "canvas-confetti"
@@ -117,43 +116,59 @@ export function VisitaDetalleClient({ visita, catalogoRegalos }: { visita: any, 
   }
 
   return (
-    <div className="bg-background min-h-screen">
-      <header className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b border-border p-4 flex items-center">
-        <Link href="/comerciales/dashboard" className="inline-flex items-center justify-center size-10 rounded-xl hover:bg-muted mr-2 -ml-2 transition-colors shrink-0">
-          <ArrowLeft className="h-5 w-5" />
-        </Link>
-        <h1 className="text-xl font-bold">{visita.es_actividad ? 'Actividad Interna' : `Visita a ${visita.agencia?.nombre}`}</h1>
-      </header>
+    <div className="min-h-screen">
+      <main className="max-w-lg mx-auto space-y-5 pb-32">
+        <EncabezadoFlujo
+          titulo={visita.es_actividad ? 'Actividad en curso' : 'Visita en curso'}
+          subtitulo={visita.es_actividad ? visita.titulo_actividad : visita.agencia?.nombre}
+        />
 
-      <main className="p-4 space-y-6 max-w-lg mx-auto pb-32">
-        <div className="bg-muted p-5 rounded-2xl border border-border text-center relative overflow-hidden">
-          <div className="absolute top-0 right-0 p-3">
-            <div className="bg-success text-white text-[10px] uppercase font-bold px-2 py-1 rounded-full animate-pulse">
-              EN CURSO
+        {/* Pase de la visita: destino + cronómetro */}
+        <div className="bg-card rounded-2xl border border-border sombra-suave overflow-hidden">
+          <div className="p-5 pb-4 flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                {visita.es_actividad ? 'Actividad' : 'Destino'}
+              </p>
+              <h2 className="font-heading text-xl font-semibold leading-snug mt-0.5 truncate">
+                {visita.es_actividad ? visita.titulo_actividad : visita.agencia?.nombre}
+              </h2>
+              <p className="flex items-center gap-1 text-[13px] text-muted-foreground mt-1">
+                <MapPin className="size-3.5" /> Ubicación de entrada guardada
+              </p>
             </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent text-primary px-2.5 py-1 text-[11px] font-semibold shrink-0">
+              <span className="relative flex size-1.5">
+                <span className="absolute inline-flex size-full rounded-full bg-primary opacity-60 animate-ping" />
+                <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
+              </span>
+              En curso
+            </span>
           </div>
-          
-          {visita.es_actividad ? (
-            <h2 className="text-2xl font-bold mb-1">{visita.titulo_actividad}</h2>
-          ) : (
-            <h2 className="text-2xl font-bold mb-1">{visita.agencia?.nombre}</h2>
-          )}
-          
-          <div className="flex items-center justify-center text-sm text-muted-foreground mb-6">
-            <MapPin className="w-4 h-4 mr-1" />
-            Coordenadas iniciales guardadas
+          <div className="perforacion px-5">
+            <span className="ruta-punteada block h-1 text-border" />
           </div>
-          
-          <VisitaTimer horaInicio={visita.hora_checkin} />
+          <div className="p-5 pt-4 flex items-end justify-between">
+            <div>
+              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">Tiempo transcurrido</p>
+              <div className="mt-1.5"><VisitaTimer horaInicio={visita.hora_checkin} /></div>
+            </div>
+            <p className="text-right text-[13px] text-muted-foreground tabular">
+              Entrada<br />
+              <span className="font-semibold text-foreground">
+                {new Date(visita.hora_checkin).toLocaleTimeString('es-EC', { timeZone: 'America/Guayaquil', hour: '2-digit', minute: '2-digit', hour12: false })}
+              </span>
+            </p>
+          </div>
         </div>
 
         {cerrando ? (
-          <div className="text-center py-10 space-y-4">
-            <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-lg font-medium">Guardando ubicación y cerrando visita...</p>
+          <div className="text-center py-12 space-y-4" role="status">
+            <div className="size-10 border-[3px] border-primary border-t-transparent rounded-full animate-spin mx-auto" />
+            <p className="font-heading text-base font-semibold">Guardando ubicación y cerrando…</p>
           </div>
         ) : (
-          <div className="bg-card p-5 rounded-2xl border border-border shadow-sm">
+          <div className="bg-card p-5 rounded-2xl border border-border sombra-suave">
             <CheckOutForm onSubmit={handleCerrarVisita} esActividad={visita.es_actividad} catalogoRegalos={catalogoRegalos} />
           </div>
         )}

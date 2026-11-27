@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Clock } from "lucide-react"
 
 interface VisitaTimerProps {
   horaInicio: string
@@ -37,9 +36,8 @@ export function VisitaTimer({ horaInicio }: VisitaTimerProps) {
   }
 
   return (
-    <div className="flex items-center justify-center space-x-2 text-3xl font-bold font-mono tracking-wider tabular-nums text-primary mb-6">
-      <Clock className="w-8 h-8" />
-      <span>{formatTime(segundosTranscurridos)}</span>
-    </div>
+    <p className="font-mono text-[40px] leading-none font-medium tabular tracking-tight" aria-live="off">
+      {formatTime(segundosTranscurridos)}
+    </p>
   )
 }

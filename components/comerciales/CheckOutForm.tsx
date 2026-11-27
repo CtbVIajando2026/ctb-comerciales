@@ -14,6 +14,14 @@ interface CheckOutFormProps {
   catalogoRegalos?: any[]
 }
 
+const ETIQUETAS_PROXIMO_PASO: Record<string, string> = {
+  none: "Ninguno por ahora",
+  enviar_proforma: "Enviar proforma",
+  llamada_seguimiento: "Llamada de seguimiento",
+  reunion_virtual: "Agendar reunión virtual",
+  otro: "Otro (especificar)",
+}
+
 export function CheckOutForm({ onSubmit, esActividad = false }: CheckOutFormProps) {
   const [motivo, setMotivo] = useState("")
   const [motivoDetalle, setMotivoDetalle] = useState("")
@@ -75,22 +83,26 @@ export function CheckOutForm({ onSubmit, esActividad = false }: CheckOutFormProp
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
+    <form onSubmit={handleSubmit} className="space-y-7">
       {!esActividad && (
         <section className="space-y-3">
-          <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
-            MOTIVO DE VISITA *
+          <h3 className="font-heading text-base font-semibold">
+            Motivo de la visita <span className="text-destructive">*</span>
           </h3>
-          <Select value={motivo} onValueChange={(v) => setMotivo(v || "")}>
-            <SelectTrigger className="h-12 bg-card">
-              <SelectValue placeholder="Seleccionar motivo" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="Promo Destino">Promo Destino</SelectItem>
-              <SelectItem value="Promo + Cotización">Promo + Cotización</SelectItem>
-              <SelectItem value="Otro">Otro</SelectItem>
-            </SelectContent>
-          </Select>
+          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-muted" role="radiogroup" aria-label="Motivo de la visita">
+            {["Promo Destino", "Promo + Cotización", "Otro"].map(op => (
+              <button
+                key={op}
+                type="button"
+                role="radio"
+                aria-checked={motivo === op}
+                onClick={() => setMotivo(op)}
+                className={`min-h-10 px-2 py-2 rounded-lg text-[13px] font-medium leading-tight transition-colors ${motivo === op ? "bg-card text-foreground shadow-sm ring-1 ring-border" : "text-muted-foreground hover:text-foreground"}`}
+              >
+                {op}
+              </button>
+            ))}
+          </div>
 
           {motivo === "Promo Destino" && (
             <Input 
@@ -125,44 +137,45 @@ export function CheckOutForm({ onSubmit, esActividad = false }: CheckOutFormProp
       )}
 
       {!esActividad && (
-        <section className="space-y-3 border-t border-border pt-6">
+        <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
-              REGALOS / GASTOS (OPCIONAL)
+            <h3 className="font-heading text-base font-semibold">
+              Regalos y gastos <span className="text-[13px] font-normal text-muted-foreground">(opcional)</span>
             </h3>
             <Button 
               type="button" 
               variant="outline" 
               size="sm" 
               onClick={addEntrega}
-              className="h-8 text-xs rounded-full"
+              className="h-8 text-xs rounded-full gap-1"
             >
-              <Plus className="w-3 h-3 mr-1" /> Añadir Regalo
+              <Plus className="w-3 h-3" /> Añadir
             </Button>
           </div>
 
           {entregas.length === 0 ? (
-            <p className="text-sm text-muted-foreground italic mt-2">No se han registrado regalos ni comidas.</p>
+            <p className="text-[13px] text-muted-foreground">Registra souvenirs entregados o gastos (torta, comida…).</p>
           ) : (
             <div className="space-y-4 mt-4">
               {entregas.map((entrega, index) => (
-                <div key={index} className="p-3 bg-muted/50 rounded-xl border border-border relative">
+                <div key={index} className="p-3 bg-card rounded-xl border border-border sombra-suave relative">
                   <button 
                     type="button" 
                     onClick={() => removeEntrega(index)}
-                    className="absolute -top-2 -right-2 bg-destructive text-destructive-foreground rounded-full p-1.5 shadow hover:bg-destructive/90"
+                    aria-label="Quitar"
+                    className="absolute -top-2 -right-2 grid place-items-center size-7 bg-card border border-border text-muted-foreground rounded-full shadow-sm hover:text-destructive hover:border-destructive/40"
                   >
                     <Trash2 className="w-3 h-3" />
                   </button>
 
-                  <div className="space-y-3">
-                    <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-2.5">
+                    <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-2">
                       <Select 
                         value={entrega.tipo} 
                         onValueChange={(val) => updateEntrega(index, 'tipo', val)}
                       >
-                        <SelectTrigger className="h-10 bg-card">
-                          <SelectValue placeholder="Tipo" />
+                        <SelectTrigger className="h-10 w-full bg-card rounded-lg">
+                          <SelectValue placeholder="Tipo">{({ souvenir: "Souvenir", comida: "Comida", otro: "Otro" } as Record<string, string>)[entrega.tipo] ?? "Tipo"}</SelectValue>
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="souvenir">Souvenir</SelectItem>
@@ -172,10 +185,10 @@ export function CheckOutForm({ onSubmit, esActividad = false }: CheckOutFormProp
                       </Select>
                       
                       <Input 
-                        placeholder="Ej: Llavero, Torta..." 
+                        placeholder={entrega.tipo === 'souvenir' ? "Ej: Llavero, agenda…" : "Ej: Torta, desayuno…"}
                         value={entrega.descripcion} 
                         onChange={(e) => updateEntrega(index, 'descripcion', e.target.value)}
-                        className="h-10"
+                        className="h-10 rounded-lg"
                         required
                       />
                     </div>
@@ -187,8 +200,8 @@ export function CheckOutForm({ onSubmit, esActividad = false }: CheckOutFormProp
                             value={entrega.cantidad.toString()} 
                             onValueChange={(v) => updateEntrega(index, 'cantidad', parseInt(v ?? '') || 1)}
                           >
-                            <SelectTrigger className="h-10">
-                              <SelectValue placeholder="Cantidad" />
+                            <SelectTrigger className="h-10 w-full rounded-lg">
+                              <SelectValue placeholder="Cantidad">{`${entrega.cantidad} ${entrega.cantidad === 1 ? "unidad" : "unidades"}`}</SelectValue>
                             </SelectTrigger>
                             <SelectContent>
                               {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20].map(n => (
@@ -205,7 +218,8 @@ export function CheckOutForm({ onSubmit, esActividad = false }: CheckOutFormProp
                             min="0"
                             value={entrega.costo} 
                             onChange={(e) => updateEntrega(index, 'costo', e.target.value)}
-                            className="h-10"
+                            className="h-10 rounded-lg"
+                            inputMode="decimal"
                             placeholder="Costo total ($)"
                           />
                         </div>
@@ -219,15 +233,15 @@ export function CheckOutForm({ onSubmit, esActividad = false }: CheckOutFormProp
         </section>
       )}
 
-      <section className="space-y-3 border-t border-border pt-6">
+      <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
-            {esActividad ? "RESULTADOS / OBSERVACIONES *" : "OBSERVACIONES (OPCIONAL)"}
+          <h3 className="font-heading text-base font-semibold">
+            {esActividad ? <>Resultados <span className="text-destructive">*</span></> : <>Notas de la visita <span className="text-[13px] font-normal text-muted-foreground">(opcional)</span></>}
           </h3>
           <DictationButton onTranscription={(text) => setObservaciones(prev => prev ? `${prev} ${text}` : text)} />
         </div>
         <textarea 
-          className="w-full flex min-h-[100px] rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full flex min-h-[110px] rounded-xl border border-input bg-card px-3.5 py-3 text-[15px] placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:border-primary disabled:cursor-not-allowed disabled:opacity-50"
           placeholder={esActividad ? "¿Qué hiciste o a dónde fuiste? *" : "¿Qué pasó? ¿Qué dijeron?"}
           value={observaciones}
           onChange={(e) => setObservaciones(e.target.value)}
@@ -236,13 +250,16 @@ export function CheckOutForm({ onSubmit, esActividad = false }: CheckOutFormProp
       </section>
 
       {!esActividad && (
-        <section className="space-y-3 border-t border-border pt-6">
-          <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
-            RECORDATORIO (OPCIONAL)
+        <section className="space-y-3">
+          <h3 className="font-heading text-base font-semibold">
+            Próximo paso <span className="text-[13px] font-normal text-muted-foreground">(opcional)</span>
           </h3>
-          <Select value={proximoPaso} onValueChange={(v) => setProximoPaso(v || "")}>
-            <SelectTrigger className="h-12 bg-card">
-              <SelectValue placeholder="Seleccionar próximo paso" />
+          <Select value={proximoPaso} onValueChange={(v) => setProximoPaso(v || "none")}>
+            <SelectTrigger className="h-12 w-full bg-card rounded-xl">
+              {/* Se muestra la etiqueta (no el valor interno como "none") */}
+              <SelectValue placeholder="Seleccionar próximo paso">
+                {ETIQUETAS_PROXIMO_PASO[proximoPaso] ?? "Seleccionar próximo paso"}
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="none">Ninguno por ahora</SelectItem>
@@ -277,9 +294,9 @@ export function CheckOutForm({ onSubmit, esActividad = false }: CheckOutFormProp
       <Button 
         type="submit" 
         disabled={!isValid} 
-        className="w-full h-16 text-lg rounded-2xl bg-primary hover:bg-primary/90 mt-6"
+        className="w-full h-14 text-base font-semibold rounded-xl mt-2 shadow-sm"
       >
-        {esActividad ? "GUARDAR ACTIVIDAD" : "GUARDAR VISITA"}
+        {esActividad ? "Cerrar actividad" : "Cerrar visita"}
       </Button>
     </form>
   )

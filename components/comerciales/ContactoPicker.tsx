@@ -58,7 +58,10 @@ export function ContactoPicker({ agenciaId, selectedContactoId, onSelect }: Cont
 
   return (
     <div className="space-y-3">
-      <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">¿Con quién te vas a reunir?</h3>
+      <div>
+        <h3 className="font-heading text-base font-semibold">¿Con quién te reúnes?</h3>
+        <p className="text-[13px] text-muted-foreground mt-0.5">Opcional. Elige un contacto o agrega uno nuevo.</p>
+      </div>
       
       <div className="flex flex-wrap gap-2">
         {contactos.map(contacto => {
@@ -67,9 +70,10 @@ export function ContactoPicker({ agenciaId, selectedContactoId, onSelect }: Cont
             <button
               key={contacto.id}
               onClick={() => onSelect(isSelected ? null : contacto)}
-              className={`flex items-center px-4 py-2 rounded-xl border text-sm font-medium transition-all text-left leading-tight ${
+              aria-pressed={isSelected}
+              className={`flex items-center px-3.5 py-2.5 rounded-xl border text-sm font-medium transition-colors text-left leading-tight ${
                 isSelected 
-                  ? 'border-primary bg-primary text-primary-foreground shadow-sm' 
+                  ? 'border-primary bg-accent text-primary ring-1 ring-primary' 
                   : 'border-border bg-card hover:bg-muted text-foreground'
               }`}
             >
@@ -79,7 +83,7 @@ export function ContactoPicker({ agenciaId, selectedContactoId, onSelect }: Cont
                   {contacto.nombre}
                 </span>
                 {contacto.cargo && (
-                  <span className={`text-[10px] uppercase tracking-wider pl-5 ${isSelected ? 'text-primary-foreground/80' : 'text-muted-foreground'}`}>
+                  <span className={`text-[11px] pl-5 mt-0.5 ${isSelected ? 'text-primary/80' : 'text-muted-foreground'}`}>
                     {contacto.cargo}
                   </span>
                 )}
@@ -90,7 +94,7 @@ export function ContactoPicker({ agenciaId, selectedContactoId, onSelect }: Cont
         
         <button
           onClick={() => setCreandoNuevo(true)}
-          className="flex items-center px-4 py-2 rounded-xl border border-dashed border-muted-foreground/50 bg-muted/30 text-muted-foreground text-sm font-medium hover:bg-muted/50 hover:text-foreground transition-all"
+          className="flex items-center px-3.5 py-2.5 rounded-xl border border-dashed border-border bg-card/50 text-muted-foreground text-sm font-medium hover:bg-muted hover:text-foreground transition-colors"
         >
           <UserPlus className="w-4 h-4 mr-1.5" />
           Persona nueva
@@ -98,9 +102,9 @@ export function ContactoPicker({ agenciaId, selectedContactoId, onSelect }: Cont
       </div>
 
       {creandoNuevo && (
-        <div className="mt-4 p-4 bg-muted/50 rounded-xl border border-border flex flex-col gap-4 animate-in fade-in slide-in-from-top-2">
+        <div className="mt-1 p-4 bg-card rounded-xl border border-border sombra-suave flex flex-col gap-4 animate-in fade-in slide-in-from-top-2">
           <div className="space-y-3">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
                 <Label className="text-xs text-muted-foreground">Nombre completo *</Label>
                 <Input 
@@ -122,7 +126,7 @@ export function ContactoPicker({ agenciaId, selectedContactoId, onSelect }: Cont
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
                 <Label className="text-xs text-muted-foreground flex items-center gap-1"><Phone className="w-3 h-3"/> Teléfono (Opcional)</Label>
                 <Input 
