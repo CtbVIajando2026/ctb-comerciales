@@ -1,8 +1,10 @@
 "use server"
 
 import { createAdminClient } from "@/lib/supabase/server"
+import { requireUser } from "@/lib/auth"
 
 export async function obtenerRankingAgregado(timeFilter: string, filtroZona: string) {
+  await requireUser()
   const supabase = await createAdminClient()
   
   const now = new Date()

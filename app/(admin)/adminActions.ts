@@ -1,6 +1,7 @@
 'use server'
 
 import { createAdminClient } from '@/lib/supabase/server'
+import { requireAdmin, requireUser } from '@/lib/auth'
 import { revalidatePath } from 'next/cache'
 
 export async function crearComercialAdmin(data: {
@@ -12,6 +13,7 @@ export async function crearComercialAdmin(data: {
   password_temporal: string
   rol?: string
 }) {
+  await requireAdmin()
   const supabase = await createAdminClient()
 
   // 1. Crear el usuario en Auth
@@ -92,6 +94,7 @@ export async function actualizarComercialAdmin(data: {
   rol: string
   activo: boolean
 }) {
+  await requireAdmin()
   const supabase = await createAdminClient()
 
   // 1. Update Auth si hay email o password
@@ -159,6 +162,7 @@ export async function actualizarComercialAdmin(data: {
 }
 
 export async function obtenerMetricasEnVivo(fechaStr?: string) {
+  await requireAdmin()
   const supabase = await createAdminClient()
   
   // Si no se proporciona fechaStr, usamos el día de hoy en Ecuador
@@ -240,6 +244,7 @@ export async function obtenerMetricasEnVivo(fechaStr?: string) {
 
 
 export async function obtenerDatosHistoricosAdmin() {
+  await requireUser()
   const supabase = await createAdminClient()
   
   const now = new Date()
@@ -290,6 +295,7 @@ export async function obtenerDatosHistoricosAdmin() {
 import { obtenerRankingAgregado } from '@/app/(admin)/rankingActions'
 
 export async function obtenerDirectorioEquipo() {
+  await requireAdmin()
   const supabase = await createAdminClient()
   
   // 1. Obtener comerciales
@@ -330,6 +336,7 @@ export async function obtenerDirectorioEquipo() {
 }
 
 export async function eliminarVisitaAdmin(id: string) {
+  await requireAdmin()
   const supabase = await createAdminClient()
   const { error } = await supabase.from('visitas').delete().eq('id', id)
   if (error) {
@@ -341,6 +348,7 @@ export async function eliminarVisitaAdmin(id: string) {
 }
 
 export async function eliminarAgenciaAdmin(id: string) {
+  await requireAdmin()
   const supabase = await createAdminClient()
   const { error } = await supabase.from('agencias').delete().eq('id', id)
   if (error) {
@@ -352,6 +360,7 @@ export async function eliminarAgenciaAdmin(id: string) {
 }
 
 export async function obtenerDatosParaFiltrosReportes() {
+  await requireAdmin()
   const supabase = await createAdminClient()
   
   // 1. Obtener Sedes (ciudades únicas de agencias o zonas únicas)
@@ -382,6 +391,7 @@ export async function generarDataReporte(filtros: {
   sede?: string, 
   asesorId?: string 
 }) {
+  await requireAdmin()
   const supabase = await createAdminClient()
   
   let query = supabase

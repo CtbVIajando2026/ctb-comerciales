@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import { NextRequest, NextResponse } from 'next/server'
+import { verificarCron } from '@/lib/cronAuth'
 
 // ─── Envío a Telegram ─────────────────────────────────────────────────────────
 async function enviarTelegram(token: string, chatId: string, texto: string) {
@@ -24,13 +25,8 @@ async function enviarTelegram(token: string, chatId: string, texto: string) {
 
 // ─── Handler principal ────────────────────────────────────────────────────────
 export async function GET(req: NextRequest) {
-  const authHeader = req.headers.get('authorization')
-  const cronSecret = process.env.CRON_SECRET
-  const customSecret = 'ctb-cron-2025-secret'
-
-  if (authHeader !== `Bearer ${cronSecret}` && authHeader !== `Bearer ${customSecret}`) {
-    return NextResponse.json({ error: 'No autorizado' }, { status: 401 })
-  }
+  const noAutorizado = verificarCron(req)
+  if (noAutorizado) return noAutorizado
 
   const botToken = process.env.TELEGRAM_BOT_TOKEN
   const chatId = process.env.TELEGRAM_ADMIN_CHAT_ID
